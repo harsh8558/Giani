@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [
+    "packages/config/**",
+    "eslint.config.mjs",
+    ".prettierrc.json"
+  ],
+  "tasks": {
+    "dev": {
+      "env": ["NEXT_PUBLIC_API_URL"],
+      "persistent": true,
+      "cache": false
+    },
+    "@gianis/api#dev": {
+      "passThroughEnv": ["PORT", "DATABASE_URL", "REDIS_URL"],
+      "persistent": true,
+      "cache": false
+    },
+    "build": {
+      "env": ["NEXT_PUBLIC_API_URL"],
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "lint": {},
+    "typecheck": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ]
+    }
+  }
+}

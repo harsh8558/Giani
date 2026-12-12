@@ -1,0 +1,16 @@
+{
+  "name": "@gianis/database",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint prisma/seed.ts",
+    "db:migrate:dev": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate dev",
+    "db:migrate:deploy": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy",
+    "db:seed": "node --env-file-if-exists=../../.env prisma/seed.ts"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3"
+  }
+}

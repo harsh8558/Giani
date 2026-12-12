@@ -1,0 +1,25 @@
+{
+  "name": "gianis-erp",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.18.0 <27"
+  },
+  "scripts": {
+    "dev": "docker compose -f infra/docker-compose.yml up -d --wait && node --env-file-if-exists=.env node_modules/turbo/bin/turbo run dev",
+    "build": "node --env-file-if-exists=.env node_modules/turbo/bin/turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:migrate:dev": "pnpm --filter @gianis/database db:migrate:dev",
+    "db:migrate:deploy": "pnpm --filter @gianis/database db:migrate:deploy",
+    "db:seed": "pnpm --filter @gianis/database db:seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.50.0",
+    "prettier": "^3.6.0"
+  }
+}

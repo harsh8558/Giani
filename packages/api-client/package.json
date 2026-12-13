@@ -1,0 +1,7 @@
+{
+  "name": "@gianis/api-client",
+  "private": true,
+  "exports": { "./auth": "./auth.ts", "./users": "./users.ts" },
+  "dependencies": { "@gianis/validators": "workspace:*" },
+  "scripts": { "test": "node --test test/auth.test.mjs" }
+}

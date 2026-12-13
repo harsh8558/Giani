@@ -7,12 +7,14 @@
   ],
   "tasks": {
     "dev": {
+      "dependsOn": ["^build"],
       "env": ["NEXT_PUBLIC_API_URL"],
       "persistent": true,
       "cache": false
     },
     "@gianis/api#dev": {
-      "passThroughEnv": ["PORT", "DATABASE_URL", "REDIS_URL"],
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["PORT", "DATABASE_URL", "REDIS_URL", "AUTH_SIGNING_KEY", "NODE_ENV"],
       "persistent": true,
       "cache": false
     },

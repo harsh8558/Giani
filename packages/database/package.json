@@ -3,14 +3,20 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "prisma generate",
+    "test": "node --test test/seed.test.mjs",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint prisma/seed.ts",
+    "lint": "eslint prisma/seed.ts prisma/reset.ts",
     "db:migrate:dev": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate dev",
     "db:migrate:deploy": "node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy",
+    "db:reset": "node --env-file-if-exists=../../.env prisma/reset.ts",
     "db:seed": "node --env-file-if-exists=../../.env prisma/seed.ts"
   },
   "devDependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/client": "6.19.3",
+    "@types/node": "^22.20.8",
     "prisma": "6.19.3"
   }
 }

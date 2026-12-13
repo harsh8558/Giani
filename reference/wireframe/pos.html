@@ -4,92 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Giani's POS â€” Design Prototype</title>
+<title>Giani POS — Design Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../../apps/web/public/giani.png">
+<link rel="stylesheet" href="../../docs/tokens/pos-tokens.css">
 <style>
-:root{
-  --brand:oklch(0.576 0.203 25.9);
-  --brand-hover:oklch(0.53 0.19 25.9);
-  --brand-soft:oklch(0.965 0.022 25.9);
-  --brand-soft-2:oklch(0.93 0.045 25.9);
-  --brand-ink:oklch(0.47 0.17 25.9);
-  --hdr:oklch(0.545 0.2 25.9);
-  --hdr-2:oklch(0.47 0.18 25.9);
-  --on-brand:#fff;
-  --bg:oklch(0.972 0.003 25.9);
-  --surface:#fff;
-  --surface-2:oklch(0.986 0.002 25.9);
-  --surface-3:oklch(0.952 0.004 25.9);
-  --line:oklch(0.922 0.004 25.9);
-  --line-strong:oklch(0.87 0.006 25.9);
-  --ink:oklch(0.205 0.005 25.9);
-  --ink-2:oklch(0.371 0.006 25.9);
-  --muted:oklch(0.54 0.01 25.9);
-  --faint:oklch(0.7 0.008 25.9);
-  --green:oklch(0.627 0.17 149);
-  --green-soft:oklch(0.962 0.04 150);
-  --green-ink:oklch(0.45 0.13 150);
-  --amber:oklch(0.72 0.16 65);
-  --amber-soft:oklch(0.965 0.045 80);
-  --amber-ink:oklch(0.5 0.13 55);
-  --red:oklch(0.577 0.215 27);
-  --red-soft:oklch(0.962 0.025 25);
-  --red-ink:oklch(0.5 0.19 27);
-  --blue:oklch(0.48 0.13 250);
-  --blue-soft:oklch(0.962 0.02 250);
-  --blue-ink:oklch(0.45 0.12 250);
-  --cup:#fff;
-  --shadow-1:0 1px 2px oklch(0.2 0.01 25.9 / 0.06);
-  --shadow-2:0 8px 24px -8px oklch(0.2 0.01 25.9 / 0.16), 0 2px 4px oklch(0.2 0.01 25.9 / 0.05);
-  --shadow-3:0 32px 64px -16px oklch(0.15 0.01 25.9 / 0.35), 0 4px 12px oklch(0.15 0.01 25.9 / 0.08);
-  --r:12px;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
 [data-theme=light]{color-scheme:light}
-[data-theme=dark]{
-  color-scheme:dark;
-  --brand:oklch(0.63 0.2 25.9);
-  --brand-hover:oklch(0.67 0.19 25.9);
-  --brand-soft:oklch(0.29 0.065 25.9);
-  --brand-soft-2:oklch(0.34 0.09 25.9);
-  --brand-ink:oklch(0.83 0.11 25.9);
-  --hdr:oklch(0.36 0.12 25.9);
-  --hdr-2:oklch(0.3 0.1 25.9);
-  --bg:oklch(0.16 0.004 25.9);
-  --surface:oklch(0.205 0.005 25.9);
-  --surface-2:oklch(0.225 0.005 25.9);
-  --surface-3:oklch(0.26 0.006 25.9);
-  --line:oklch(0.285 0.006 25.9);
-  --line-strong:oklch(0.36 0.006 25.9);
-  --ink:oklch(0.97 0.003 25.9);
-  --ink-2:oklch(0.87 0.004 25.9);
-  --muted:oklch(0.69 0.008 25.9);
-  --faint:oklch(0.53 0.008 25.9);
-  --green-soft:oklch(0.3 0.06 150);
-  --green-ink:oklch(0.82 0.15 150);
-  --amber-soft:oklch(0.31 0.06 70);
-  --amber-ink:oklch(0.84 0.13 78);
-  --red-soft:oklch(0.3 0.07 25);
-  --red-ink:oklch(0.8 0.13 25);
-  --blue-soft:oklch(0.29 0.05 250);
-  --blue-ink:oklch(0.82 0.1 250);
-  --cup:oklch(0.95 0.004 25.9);
-  --shadow-1:0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-2:0 8px 24px -8px rgb(0 0 0 / 0.5), 0 2px 4px rgb(0 0 0 / 0.25);
-  --shadow-3:0 32px 64px -16px rgb(0 0 0 / 0.7), 0 4px 12px rgb(0 0 0 / 0.3);
-}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:var(--font);font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+body{margin:0;font-family:var(--font);font-variant-numeric:tabular-nums;font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
 button:disabled{cursor:not-allowed}
-input,textarea{font:inherit;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
-.mono{font-family:var(--mono)}
+.mono{font-family:var(--font)}
 svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 svg.i.sm{width:16px;height:16px}
 svg.i.xs{width:14px;height:14px}
@@ -104,7 +35,7 @@ svg.i.xl{width:32px;height:32px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:var(--r);font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s, box-shadow .15s, transform .06s, color .15s;user-select:none}
 .btn:active:not(:disabled){transform:translateY(1px)}
-.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:0 1px 2px oklch(0.4 0.15 25.9 / .35), inset 0 1px 0 rgb(255 255 255 / .14)}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:0 1px 2px oklch(0.4 0.15 253 / .35), inset 0 1px 0 rgb(255 255 255 / .14)}
 .btn-primary:hover:not(:disabled){background:var(--brand-hover)}
 .btn-primary:disabled{background:var(--surface-3);color:var(--faint);box-shadow:none}
 .btn-dark{background:var(--ink);color:var(--surface)}
@@ -132,8 +63,8 @@ svg.i.xl{width:32px;height:32px}
 .tag-blue{background:var(--blue-soft);color:var(--blue-ink)}
 .tag-grey{background:var(--surface-3);color:var(--muted)}
 .tag-brand{background:var(--brand-soft);color:var(--brand-ink)}
-.kbd{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--surface-3);color:var(--muted);box-shadow:inset 0 -1px 0 var(--line-strong)}
-.code{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.kbd{font-family:var(--font);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--surface-3);color:var(--muted);box-shadow:inset 0 -1px 0 var(--line-strong)}
+.code{font-family:var(--font);font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 .field{display:flex;flex-direction:column;gap:6px}
@@ -183,11 +114,11 @@ svg.i.xl{width:32px;height:32px}
 #device{container:device / inline-size}
 .app{overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh}
 .hdr{height:60px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;background:linear-gradient(180deg, var(--hdr), var(--hdr-2));color:#fff;position:relative;z-index:20}
-.wordmark{font-weight:800;font-size:21px;letter-spacing:-.03em;margin-right:6px}
+.wordmark{display:block;width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%;background:white;margin-right:6px}
 .hbtn{flex:none;height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:10px;font-weight:650;font-size:14px;letter-spacing:-.005em;white-space:nowrap;transition:background .15s, box-shadow .15s, transform .06s}
-.hbtn.white{background:#fff;color:oklch(0.205 0.005 25.9);box-shadow:0 1px 2px rgb(0 0 0 / .2)}
-[data-theme=dark] .hbtn.white{background:oklch(0.96 0.004 25.9)}
-.hbtn.white:hover:not(:disabled){background:oklch(0.97 0.006 25.9);box-shadow:0 2px 8px rgb(0 0 0 / .28)}
+.hbtn.white{background:#fff;color:oklch(0.205 0.005 253);box-shadow:0 1px 2px rgb(0 0 0 / .2)}
+[data-theme=dark] .hbtn.white{background:oklch(0.96 0.004 253)}
+.hbtn.white:hover:not(:disabled){background:oklch(0.97 0.006 253);box-shadow:0 2px 8px rgb(0 0 0 / .28)}
 .hbtn:active:not(:disabled){transform:translateY(1px)}
 .hbtn:disabled{opacity:.55;box-shadow:none}
 .hbtn svg.i{color:var(--brand)}
@@ -206,20 +137,20 @@ svg.i.xl{width:32px;height:32px}
 .hthumb{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .2);opacity:0;pointer-events:none}
 .hthumb.on{opacity:1}
 .hthumb.go{transition:left .26s cubic-bezier(.3,.8,.3,1), width .26s cubic-bezier(.3,.8,.3,1), opacity .2s}
-[data-theme=dark] .hthumb{background:oklch(0.96 0.004 25.9)}
+[data-theme=dark] .hthumb{background:oklch(0.96 0.004 253)}
 .hnav-btn{position:relative;flex:none;height:34px;padding:0 11px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:650;white-space:nowrap;color:rgb(255 255 255 / .9);transition:color .2s, background .2s, box-shadow .2s}
 .hnav-btn svg.i{transition:color .2s}
 .hnav-btn:hover:not(:disabled):not(.active){background:rgb(255 255 255 / .12)}
-.hnav-btn.active,.hnav-btn.was{color:oklch(0.205 0.005 25.9)}
-.hnav-btn.active svg.i,.hnav-btn.was svg.i{color:oklch(0.5 0.19 25.9)}
-.hnav-btn.active .hbadge{background:oklch(0.5 0.19 25.9);color:#fff}
+.hnav-btn.active,.hnav-btn.was{color:oklch(0.205 0.005 253)}
+.hnav-btn.active svg.i,.hnav-btn.was svg.i{color:var(--brand)}
+.hnav-btn.active .hbadge{background:var(--brand);color:#fff}
 .hnav-btn.active.pre{color:rgb(255 255 255 / .9)}
 .hnav-btn.active.pre svg.i{color:inherit}
 .hclose.active,.hclose.was{background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .2)}
-[data-theme=dark] .hclose.active,[data-theme=dark] .hclose.was{background:oklch(0.96 0.004 25.9)}
+[data-theme=dark] .hclose.active,[data-theme=dark] .hclose.was{background:oklch(0.96 0.004 253)}
 .hclose.active.pre{background:rgb(0 0 0 / .16);box-shadow:none}
 .hnav-btn:disabled{opacity:.45}
-.hbadge{min-width:18px;height:18px;border-radius:9px;background:#fff;color:oklch(0.47 0.17 25.9);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.hbadge{min-width:18px;height:18px;border-radius:9px;background:#fff;color:#15284c;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 .hclose{height:38px;padding:0 12px;border-radius:10px;background:rgb(0 0 0 / .16)}
 .hanchor{position:relative;flex:none;display:flex;align-items:center}
 .hanchor .pop{top:calc(100% + 12px);right:0}
@@ -232,7 +163,7 @@ svg.i.xl{width:32px;height:32px}
 .hwho{display:flex;align-items:center;gap:9px;height:46px;padding:0 10px 0 5px;border-radius:999px;margin-left:4px}
 .hwho:hover{background:rgb(255 255 255 / .12)}
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none;letter-spacing:.02em}
-.hwho .avatar{background:#fff!important;color:oklch(0.47 0.17 25.9)}
+.hwho .avatar{background:#fff!important;color:#15284c}
 .avatar.lg{width:56px;height:56px;font-size:19px}
 .hwho .who{display:flex;flex-direction:column;line-height:1.15;text-align:left}
 .hwho .who b{font-size:13.5px;white-space:nowrap}
@@ -248,7 +179,7 @@ svg.i.xl{width:32px;height:32px}
 .hconn.err{background:oklch(0.97 0.03 25);color:var(--red-ink)}
 [data-theme=dark] .hconn.err{background:var(--red-soft)}
 .billbar{display:none;align-items:center;gap:11px;margin:0 10px 10px;padding:9px 14px 9px 10px;min-height:58px;border-radius:16px;background:var(--ink);color:var(--surface);text-align:left;box-shadow:var(--shadow-2)}
-[data-theme=dark] .billbar{background:oklch(0.3 0.008 25.9);color:var(--ink)}
+[data-theme=dark] .billbar{background:oklch(0.3 0.008 253);color:var(--ink)}
 .billbar.empty{background:var(--surface);color:var(--muted);box-shadow:0 0 0 1px var(--line)}
 .billbar .bb-n{min-width:34px;height:34px;padding:0 8px;border-radius:11px;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
 .billbar.empty .bb-n{background:var(--surface-3);color:var(--faint)}
@@ -270,7 +201,7 @@ svg.i.xl{width:32px;height:32px}
 .qrow:last-child{border-bottom:0}
 .qrow .qn{display:flex;align-items:center;gap:9px;min-width:0}
 .qrow .qn svg{color:var(--muted);flex:none}
-.qrow .qn b{display:block;font-family:var(--mono);font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .qn b{display:block;font-family:var(--font);font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qrow .qn > span{min-width:0}
 .qrow .qn span span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qrow .qa{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -311,12 +242,12 @@ svg.i.xl{width:32px;height:32px}
 .tile.inbill,.tile.inbill:not(:disabled),.tile.inbill:hover:not(:disabled){box-shadow:0 0 0 2px var(--brand), var(--shadow-1)}
 .tile-img{position:relative;height:86px;display:grid;place-items:center;background:color-mix(in oklch, var(--c) 26%, var(--surface));overflow:hidden;flex:none}
 .tile-img::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 10%, rgb(255 255 255 / .45), transparent 60%);pointer-events:none}
-[data-theme=dark] .tile-img{background:color-mix(in oklch, var(--c) 30%, oklch(0.27 0.006 25.9))}
+[data-theme=dark] .tile-img{background:color-mix(in oklch, var(--c) 30%, oklch(0.27 0.006 253))}
 [data-theme=dark] .tile-img::after{background:radial-gradient(120% 90% at 30% 10%, rgb(255 255 255 / .06), transparent 60%)}
 .tile-img svg{width:66px;height:66px;position:relative;z-index:1;filter:drop-shadow(0 3px 5px rgb(0 0 0 / .1))}
 .tile-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .tile .stock{position:absolute;left:7px;top:7px;z-index:3}
-.tile .cnt{position:absolute;top:7px;right:7px;z-index:3;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px -1px oklch(0.4 0.15 25.9 / .5)}
+.tile .cnt{position:absolute;top:7px;right:7px;z-index:3;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px -1px oklch(0.4 0.15 253 / .5)}
 .tile-body{display:flex;flex-direction:column;padding:8px 11px 9px;flex:1}
 .tile-name{font-weight:650;font-size:14px;line-height:1.25;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile-sub{font-size:12.5px;color:var(--muted);margin-top:1px;display:flex;align-items:center;gap:6px}
@@ -490,12 +421,12 @@ svg.i.xl{width:32px;height:32px}
 .totalbar .k{font-size:15px;font-weight:700}
 .totalbar .v{font-size:27px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .totalbar .earn{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgb(255 255 255 / .12)}
-[data-theme=dark] .totalbar{background:oklch(0.12 0.004 25.9);color:var(--ink);box-shadow:inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line)}
+[data-theme=dark] .totalbar{background:oklch(0.12 0.004 253);color:var(--ink);box-shadow:inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line)}
 [data-theme=dark] .totalbar .earn{background:rgb(255 255 255 / .1)}
-[data-theme=dark] .act.d,[data-theme=dark] .btn-dark{background:oklch(0.33 0.006 25.9);color:var(--ink)}
+[data-theme=dark] .act.d,[data-theme=dark] .btn-dark{background:oklch(0.33 0.006 253);color:var(--ink)}
 [data-theme=dark] .btn-dark:disabled{background:var(--surface-3);color:var(--faint)}
-[data-theme=dark] .hdfc{background:oklch(0.15 0.004 25.9);box-shadow:0 0 0 1px var(--line-strong), var(--shadow-2)}
-[data-theme=dark] .hdfc .scr{background:oklch(0.24 0.006 25.9)}
+[data-theme=dark] .hdfc{background:oklch(0.15 0.004 253);box-shadow:0 0 0 1px var(--line-strong), var(--shadow-2)}
+[data-theme=dark] .hdfc .scr{background:oklch(0.24 0.006 253)}
 .radio{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 9px;border-radius:10px;font-weight:650;font-size:13.5px;color:var(--ink-2)}
 .radio i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-strong);display:inline-block;flex:none}
 .radio.on{background:var(--brand-soft);color:var(--brand-ink)}
@@ -517,8 +448,8 @@ svg.i.xl{width:32px;height:32px}
 .acts{display:grid;grid-template-columns:1.4fr 1.3fr 1fr 1fr;gap:7px;margin-top:2px}
 .act{height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:720;font-size:14.5px;line-height:1.1;white-space:nowrap;transition:background .15s, transform .06s}
 .act:active:not(:disabled){transform:translateY(1px)}
-.act .k{font-family:var(--mono);font-size:9.5px;font-weight:700;opacity:.7;padding:0 4px;border-radius:4px;box-shadow:inset 0 0 0 1px currentColor}
-.act.p{background:var(--brand);color:#fff;box-shadow:0 2px 6px -2px oklch(0.4 0.15 25.9 / .5)}
+.act .k{font-family:var(--font);font-size:9.5px;font-weight:700;opacity:.7;padding:0 4px;border-radius:4px;box-shadow:inset 0 0 0 1px currentColor}
+.act.p{background:var(--brand);color:#fff;box-shadow:0 2px 6px -2px oklch(0.4 0.15 253 / .5)}
 .act.p:hover:not(:disabled):not(.blocked){background:var(--brand-hover)}
 .act.d{background:var(--ink);color:var(--surface)}
 .act.s{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
@@ -545,7 +476,7 @@ svg.i.xl{width:32px;height:32px}
 .paynote.slim svg{color:var(--brand-ink)}
 
 .backdrop.still,.backdrop.still .sheet{animation:none}
-.backdrop{position:fixed;inset:0;background:oklch(0.2 0.01 25.9 / .44);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;z-index:60;padding:16px;animation:fade .16s ease-out}
+.backdrop{position:fixed;inset:0;background:oklch(0.2 0.01 253 / .44);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;z-index:60;padding:16px;animation:fade .16s ease-out}
 .sheet{width:min(560px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--surface);border-radius:24px;box-shadow:var(--shadow-3);overflow:hidden;animation:pop .2s cubic-bezier(.2,.9,.25,1.15)}
 .sheet.sm{width:min(430px,100%)}
 .sheet.md{width:min(520px,100%)}
@@ -584,12 +515,12 @@ svg.i.xl{width:32px;height:32px}
 .pin-err{text-align:center;color:var(--red-ink);font-size:13.5px;font-weight:600;min-height:20px}
 .shake{animation:shake .38s}
 
-.hdfc{width:200px;border-radius:26px;background:oklch(0.2 0.006 25.9);color:#fff;padding:20px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow-2), inset 0 1px 0 rgb(255 255 255 / .08);flex:none}
+.hdfc{width:200px;border-radius:26px;background:oklch(0.2 0.006 253);color:#fff;padding:20px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow-2), inset 0 1px 0 rgb(255 255 255 / .08);flex:none}
 .hdfc .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;opacity:.7}
-.hdfc .scr{width:100%;border-radius:14px;background:oklch(0.28 0.008 25.9);padding:14px 10px;text-align:center}
+.hdfc .scr{width:100%;border-radius:14px;background:oklch(0.28 0.008 253);padding:14px 10px;text-align:center}
 .hdfc .scr b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .hdfc .scr span{font-size:11.5px;opacity:.75}
-.hdfc .led{width:10px;height:10px;border-radius:50%;background:oklch(0.5 0.01 25.9)}
+.hdfc .led{width:10px;height:10px;border-radius:50%;background:oklch(0.5 0.01 253)}
 .hdfc .led.wait{background:oklch(0.82 0.15 85);animation:blink 1s infinite}
 .hdfc .led.ok{background:oklch(0.78 0.17 150)}
 .split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;min-height:0}
@@ -600,8 +531,8 @@ svg.i.xl{width:32px;height:32px}
 .part-box{border-radius:16px;padding:12px 14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:4px}
 
 .toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
-.toast{display:flex;align-items:center;gap:10px;padding:11px 17px 11px 13px;border-radius:15px;background:oklch(0.22 0.006 25.9);color:#fff;font-size:14px;font-weight:550;box-shadow:var(--shadow-3);animation:rise .25s cubic-bezier(.2,.9,.25,1.1);max-width:560px}
-[data-theme=dark] .toast{background:oklch(0.93 0.004 25.9);color:oklch(0.2 0.005 25.9)}
+.toast{display:flex;align-items:center;gap:10px;padding:11px 17px 11px 13px;border-radius:15px;background:oklch(0.22 0.006 253);color:#fff;font-size:14px;font-weight:550;box-shadow:var(--shadow-3);animation:rise .25s cubic-bezier(.2,.9,.25,1.1);max-width:560px}
+[data-theme=dark] .toast{background:oklch(0.93 0.004 253);color:oklch(0.2 0.005 253)}
 .toast svg{color:oklch(0.8 0.15 150)}
 .pop{position:absolute;top:calc(100% + 6px);right:8px;width:340px;background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow-3), 0 0 0 1px var(--line);padding:8px;z-index:40;animation:pop .16s ease-out}
 .pop-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:13px;font-weight:550;font-size:14.5px;text-align:left}
@@ -615,7 +546,7 @@ svg.i.xl{width:32px;height:32px}
 .meter{height:7px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--green);border-radius:4px}
 
-.paper{width:340px;background:#fff;color:#1d1a19;font-family:var(--mono);font-size:11px;line-height:1.5;padding:18px 16px 28px;box-shadow:0 10px 30px -10px rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .05);position:relative;
+.paper{width:340px;background:#fff;color:#1d1a19;font-family:var(--font);font-size:11px;line-height:1.5;padding:18px 16px 28px;box-shadow:0 10px 30px -10px rgb(0 0 0 / .25), 0 0 0 1px rgb(0 0 0 / .05);position:relative;
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom/16px 10px repeat-x;
   mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom/16px 10px repeat-x}
 .paper .c{text-align:center}
@@ -659,11 +590,11 @@ svg.i.xl{width:32px;height:32px}
 .wa-time{text-align:right;font-size:11px;color:#8b8582}
 
 .lock{display:grid;grid-template-columns:minmax(380px,1fr) minmax(460px,1fr);height:100vh;height:100dvh}
-.lock-brand{position:relative;overflow:hidden;color:#fff;padding:40px 44px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(155deg, oklch(0.6 0.2 26) 0%, oklch(0.5 0.19 24) 55%, oklch(0.4 0.15 20) 100%)}
+.lock-brand{position:relative;overflow:hidden;color:#fff;padding:40px 44px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(155deg, color-mix(in srgb, var(--hdr) 82%, var(--giani-sky)), var(--hdr-2) 85%)}
 .lock-brand::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;bottom:-200px;background:radial-gradient(circle at 35% 35%, rgb(255 255 255 / .22), rgb(255 255 255 / 0) 65%)}
 .lock-brand::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:-90px;top:120px;background:radial-gradient(circle at 40% 40%, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 70%)}
 .lock-brand > *{position:relative;z-index:1}
-.lock-brand .wordmark{font-size:28px}
+.lock-brand .wordmark{width:76px;height:76px}
 .big-clock{font-size:84px;font-weight:760;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .glass{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgb(255 255 255 / .16);font-size:13.5px;font-weight:600}
 .lock-main{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 48px;background:var(--bg);overflow-y:auto}
@@ -749,7 +680,7 @@ textarea.input{height:auto;min-height:66px;padding:10px 14px;resize:vertical;lin
 .srow .tm span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .srow .mn{min-width:0}
 .srow .mn .top{display:flex;align-items:center;gap:6px;min-width:0}
-.srow .no{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.srow .no{font-family:var(--font);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .srow .sub{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .am{text-align:right;font-weight:750;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .srow .am.void{text-decoration:line-through;color:var(--faint)}
@@ -760,7 +691,7 @@ textarea.input{height:auto;min-height:66px;padding:10px 14px;resize:vertical;lin
 .sempty{padding:48px 24px;text-align:center;color:var(--muted)}
 .sdet{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--surface);border-left:1px solid var(--line)}
 .sd-head{padding:13px 16px 11px;border-bottom:1px solid var(--line);flex:none}
-.sd-no{font-family:var(--mono);font-size:15.5px;font-weight:700;white-space:nowrap}
+.sd-no{font-family:var(--font);font-size:15.5px;font-weight:700;white-space:nowrap}
 .sd-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
 .sd-body{flex:1;overflow-y:auto;min-height:0;padding:12px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .sd-sec .eyebrow{display:block;margin-bottom:6px}
@@ -849,21 +780,21 @@ textarea.input{height:auto;min-height:66px;padding:10px 14px;resize:vertical;lin
 .lrow .d span{display:block;font-size:11.5px;color:var(--muted)}
 
 
-.demo-fab{position:fixed;left:16px;bottom:14px;z-index:95;height:40px;padding:0 14px 0 12px;border-radius:999px;background:oklch(0.2 0.006 25.9 / .92);color:#f2efed;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;box-shadow:0 10px 30px -8px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .08)}
+.demo-fab{position:fixed;left:16px;bottom:14px;z-index:95;height:40px;padding:0 14px 0 12px;border-radius:999px;background:oklch(0.2 0.006 253 / .92);color:#f2efed;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;box-shadow:0 10px 30px -8px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .08)}
 .demo-fab.right,.demo-panel.right{left:auto;right:16px}
 .demo-fab .d{width:8px;height:8px;border-radius:50%;background:oklch(0.75 0.17 150)}
 .demo-fab .d.off{background:oklch(0.78 0.15 70)}
-.demo-panel{position:fixed;left:16px;bottom:62px;z-index:95;width:360px;max-height:calc(100dvh - 90px);overflow-y:auto;border-radius:22px;background:oklch(0.2 0.006 25.9 / .97);color:#f2efed;padding:14px;box-shadow:0 24px 60px -12px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .07);font-size:13px;animation:fade .16s ease-out}
-.demo-panel h4{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.72 0.01 25.9)}
+.demo-panel{position:fixed;left:16px;bottom:62px;z-index:95;width:360px;max-height:calc(100dvh - 90px);overflow-y:auto;border-radius:22px;background:oklch(0.2 0.006 253 / .97);color:#f2efed;padding:14px;box-shadow:0 24px 60px -12px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .07);font-size:13px;animation:fade .16s ease-out}
+.demo-panel h4{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.72 0.01 253)}
 .demo-panel .grp{margin-top:12px}
-.demo-panel .grp > span{display:block;font-size:11.5px;color:oklch(0.65 0.01 25.9);margin-bottom:6px;font-weight:600}
+.demo-panel .grp > span{display:block;font-size:11.5px;color:oklch(0.65 0.01 253);margin-bottom:6px;font-weight:600}
 .dseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgb(255 255 255 / .07);border-radius:11px;padding:3px;gap:2px}
-.dseg button{height:32px;border-radius:8px;color:oklch(0.8 0.008 25.9);font-weight:600;font-size:12.5px}
+.dseg button{height:32px;border-radius:8px;color:oklch(0.8 0.008 253);font-weight:600;font-size:12.5px}
 .dseg button.on{background:#fff;color:#171413}
 .jumps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .jumps button{height:33px;border-radius:9px;background:rgb(255 255 255 / .07);color:#e9e5e2;font-weight:550;font-size:12.5px;text-align:left;padding:0 10px}
 .jumps button:hover{background:rgb(255 255 255 / .13)}
-.demo-note{margin-top:12px;font-size:11.5px;line-height:1.5;color:oklch(0.65 0.01 25.9)}
+.demo-note{margin-top:12px;font-size:11.5px;line-height:1.5;color:oklch(0.65 0.01 253)}
 
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
@@ -972,7 +903,7 @@ textarea.input{height:auto;min-height:66px;padding:10px 14px;resize:vertical;lin
 }
 @container device (max-width:640px){
   .hdr{gap:6px;padding:0 8px 0 12px}
-  .wordmark{font-size:19px;margin-right:0}
+  .wordmark{width:32px;height:32px;margin-right:0}
   .hsearch{display:none}
   .hwho{padding:0 2px;margin-left:0;height:42px}
   .hwho > svg{display:none}
@@ -1079,9 +1010,9 @@ textarea.input{height:auto;min-height:66px;padding:10px 14px;resize:vertical;lin
   .demo-panel{bottom:192px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 220px)}
 }
 html.framed,html.framed body{height:auto;min-height:100%}
-html.framed body{display:grid;place-items:center;padding:24px 0;background:oklch(0.86 0.006 25.9)}
-html.framed[data-theme=dark] body{background:oklch(0.1 0.004 25.9)}
-html.framed #device{width:390px;height:844px;border-radius:38px;overflow:hidden;position:relative;transform:translateZ(0);background:var(--bg);box-shadow:0 0 0 10px oklch(0.2 0.006 25.9), 0 40px 90px -24px rgb(0 0 0 / .55)}
+html.framed body{display:grid;place-items:center;padding:24px 0;background:oklch(0.86 0.006 253)}
+html.framed[data-theme=dark] body{background:oklch(0.1 0.004 253)}
+html.framed #device{width:390px;height:844px;border-radius:38px;overflow:hidden;position:relative;transform:translateZ(0);background:var(--bg);box-shadow:0 0 0 10px oklch(0.2 0.006 253), 0 40px 90px -24px rgb(0 0 0 / .55)}
 html.framed #app,html.framed .app,html.framed .lock{height:100%}
 @media (max-height:780px){
   .hdr{height:54px}
@@ -1191,6 +1122,7 @@ const ART = {
 const art = (kind, c, s) => `<svg viewBox="0 0 80 80" aria-hidden="true">${ART[kind](c, s)}</svg>`;
 
 const OUTLET = {
+  printBrand: 'gaini',
   name: 'Rajouri Garden',
   owner: { name: 'Rohit Malhotra', phone: '9811100445' },
   legal: "Giani's Foods Pvt. Ltd.",
@@ -1314,8 +1246,8 @@ function applyCharges(o) {
 const inr0 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const inr2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
-const money = n => { const v = r2(n); const a = Math.abs(v); const whole = Math.abs(a - Math.round(a)) < 0.005; return (v < 0 ? 'âˆ’' : '') + 'â‚¹' + (whole ? inr0.format(Math.round(a)) : inr2.format(a)); };
-const money2 = n => { const v = r2(n); return (v < 0 ? 'âˆ’' : '') + 'â‚¹' + inr2.format(Math.abs(v)); };
+const money = n => { const v = r2(n); const a = Math.abs(v); const whole = Math.abs(a - Math.round(a)) < 0.005; return (v < 0 ? '−' : '') + '₹' + (whole ? inr0.format(Math.round(a)) : inr2.format(a)); };
+const money2 = n => { const v = r2(n); return (v < 0 ? '−' : '') + '₹' + inr2.format(Math.abs(v)); };
 const plain2 = n => inr2.format(r2(n));
 const billAmt = n => r2(n).toFixed(2);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1385,11 +1317,11 @@ const DEMO_PIN = '123456';
 const newFirst = () => ({ email: '', password: '', step: 'owner', error: '', signedOut: false });
 const SET_UP_REFUSED = 'This email and password do not match the owner of an outlet with a counter. Only the outlet owner sets up a counter.';
 const STOCK = [
-  ['Ice Cream Tubs', 'Tubs', '4 L tub, count an open one as Â¼, Â½ or Â¾', [['vanilla', 'Vanilla', 3.5], ['butterscotch', 'Butterscotch', 2.75], ['blackcurrant', 'Black Currant', 1.25], ['chocochip', 'Choco Chip', 2], ['kesarpista', 'Kesar Pista', 2.5], ['belgian', 'Belgian Chocolate', 3], ['cookies', 'Cream N Cookies', 1.5], ['vanillanas', 'Vanilla (No Added Sugar)', 1]]],
+  ['Ice Cream Tubs', 'Tubs', '4 L tub, count an open one as ¼, ½ or ¾', [['vanilla', 'Vanilla', 3.5], ['butterscotch', 'Butterscotch', 2.75], ['blackcurrant', 'Black Currant', 1.25], ['chocochip', 'Choco Chip', 2], ['kesarpista', 'Kesar Pista', 2.5], ['belgian', 'Belgian Chocolate', 3], ['cookies', 'Cream N Cookies', 1.5], ['vanillanas', 'Vanilla (No Added Sugar)', 1]]],
   ['Sealed Packs', 'Packs', 'Sealed pack', [['coconut', 'Tender Coconut 525 g', 6], ['sitaphal', 'Sharifa (Sitaphal) 525 g', 0], ['conebox', 'Belgian Chocolate Cone Box', 9]]],
   ['Kulfi And Cones', 'Pieces', 'Piece', [['kkulfi', 'Kesar Pista Kulfi', 34], ['mkulfi', 'Malai Stick Kulfi (No Added Sugar)', 0], ['nuttycone', 'Spl. Choco Nutty Cone', 18], ['bnuttycone', 'Belgian Choco Nutty Cone', 7]]],
   ['Cups And Cones', 'Pieces', 'Piece', [['wcone', 'Waffle Cones', 120], ['wcup', 'Waffle Cups', 64], ['cup', 'Paper Cups', 340]]],
-  ['Toppings And Mixes', 'Packs', 'Pack or bottle, an open one as Â¼, Â½ or Â¾', [['chips', 'Choco Chips 1 kg', 2.5], ['fudge', 'Hot Fudge 1 kg', 1.75], ['sprinkles', 'Sprinkles 500 g', 3], ['almonds', 'Roasted Almonds 500 g', 1], ['batter', 'Waffle Batter Mix 1 kg', 4], ['syrup', 'Butterscotch Soda Syrup 750 ml', 2]]]
+  ['Toppings And Mixes', 'Packs', 'Pack or bottle, an open one as ¼, ½ or ¾', [['chips', 'Choco Chips 1 kg', 2.5], ['fudge', 'Hot Fudge 1 kg', 1.75], ['sprinkles', 'Sprinkles 500 g', 3], ['almonds', 'Roasted Almonds 500 g', 1], ['batter', 'Waffle Batter Mix 1 kg', 4], ['syrup', 'Butterscotch Soda Syrup 750 ml', 2]]]
 ].flatMap(([group, unit, hint, items]) => items.map(([id, name, expected]) => ({ id: 's' + id, group, unit, hint, name, expected })));
 const STOCK_GROUPS = [...new Set(STOCK.map(x => x.group))];
 const qtyFmt = n => Number.isInteger(n) ? String(n) : String(r2(n));
@@ -1472,7 +1404,7 @@ const state = {
 const lineUnit = l => l.unit + l.addons.reduce((s, a) => s + a.price, 0);
 const custOf = o => o.cust.phone.length === 10 && !o.cust.offline ? (CUSTOMERS[o.cust.phone] || null) : null;
 const fmtPhone = d => d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d;
-const maskPhone = p => `+91 ${p.slice(0, 2)}â€¢â€¢â€¢â€¢â€¢${p.slice(7)}`;
+const maskPhone = p => `+91 ${p.slice(0, 2)}•••••${p.slice(7)}`;
 const custLabel = (c, phone) => c.name || `+91 ${fmtPhone(phone)}`;
 const custAvatar = c => c.name ? initials(c.name) : icon('user', 'sm');
 const orderName = o => { const c = custOf(o); return (c && c.name) || o.cust.name || ''; };
@@ -1629,7 +1561,7 @@ function syncNow() {
     }
     render();
     const parts = [sent ? `${sent} bill${sent === 1 ? '' : 's'} synced to HQ` : '', failed.length ? `${failed.length} not sent, retrying in 30 seconds` : ''].filter(Boolean);
-    toast(parts.join(' Â· '), failed.length ? 'warn' : 'cloudUp');
+    toast(parts.join(' · '), failed.length ? 'warn' : 'cloudUp');
   }, 1600);
 }
 
@@ -1656,8 +1588,8 @@ function renderBillbar() {
   const has = o.lines.some(l => l.kind !== 'charge');
   const rc = state.lastBill;
   const c = custOf(o);
-  const title = has ? 'View Bill' : rc ? `Order Saved Â· Token ${rc.token}` : 'Bill Is Empty';
-  const sub = has ? `${typeLabel(o.type)}${c ? ` Â· ${esc(custLabel(c, o.cust.phone))}` : ''}` : rc ? (rc.change > 0 ? `Return ${money(rc.change)} to the customer` : `Bill ${rc.name.slice(-6)} Â· ${money(rc.t.total)}`) : 'Tap an item to start';
+  const title = has ? 'View Bill' : rc ? `Order Saved · Token ${rc.token}` : 'Bill Is Empty';
+  const sub = has ? `${typeLabel(o.type)}${c ? ` · ${esc(custLabel(c, o.cust.phone))}` : ''}` : rc ? (rc.change > 0 ? `Return ${money(rc.change)} to the customer` : `Bill ${rc.name.slice(-6)} · ${money(rc.t.total)}`) : 'Tap an item to start';
   const saved = !has && rc;
   return `<button class="billbar ${has ? '' : saved ? 'saved' : 'empty'}" data-act="billOpen"><span class="bb-n">${has ? t.items : saved ? icon('check', 'sm') : 0}</span><span class="stack grow" style="min-width:0"><b>${title}</b><span>${sub}</span></span>${has ? `<b class="bb-t">${money(t.total)}</b>` : ''}${icon('chevronUp', 'sm')}</button>`;
 }
@@ -1863,7 +1795,7 @@ function connPill() {
   const q = queued();
   const failed = syncFailed();
   if (!state.online) {
-    return `<button class="hconn off" data-act="popover" data-p="conn" aria-label="Offline${q ? `, ${q} waiting to sync` : ''}" title="Offline${q ? ` Â· ${q} waiting to sync` : ''}">${icon(numbersLeft() <= LOW_NUMBERS ? 'warn' : 'offline', 'xs')}<span class="wide-only">Offline</span>${q ? `<span class="wide-only"> Â· </span>${q}` : ''}</button>`;
+    return `<button class="hconn off" data-act="popover" data-p="conn" aria-label="Offline${q ? `, ${q} waiting to sync` : ''}" title="Offline${q ? ` · ${q} waiting to sync` : ''}">${icon(numbersLeft() <= LOW_NUMBERS ? 'warn' : 'offline', 'xs')}<span class="wide-only">Offline</span>${q ? `<span class="wide-only"> · </span>${q}` : ''}</button>`;
   }
   if (failed && !state.syncing) {
     return `<button class="hconn err" data-act="popover" data-p="conn" aria-label="${failed} not synced" title="${failed} not synced">${icon('warn', 'xs')}${failed}<span class="wide-only"> Not Synced</span></button>`;
@@ -1889,12 +1821,12 @@ function renderHeader() {
     { id: 'stock', label: 'Stock', icon: 'box' }
   ];
   return `<header class="hdr">
-    <span class="wordmark">Giani's</span>
+    <img class="wordmark" src="../../apps/web/public/giani.png" alt="Giani">
     <button class="hbtn white" data-act="newSale" ${closed ? 'disabled' : ''} aria-label="New Sale" title="New Sale">${icon('plus', 'sm')}<span class="narrow-hide">New Sale</span></button>
     <nav class="hnav" aria-label="Counter screens"><span class="hthumb"></span>${nav.map(tab).join('')}</nav>
     <span class="grow"></span>
     <label class="hsearch" title="Enter a bill number to open it in Orders">${icon('search', 'sm')}<input id="billq" data-model="bill" value="${esc(state.bill)}" placeholder="Find a bill" aria-label="Find a bill by its number" autocomplete="off" ${closed ? 'disabled' : ''}></label>
-    ${s ? `<div class="hanchor"><div class="hsession" data-act="popover" data-p="drawer" role="button" tabindex="0" title="${OUTLET.counter} Â· opened ${s.openedAt} Â· cash in drawer ${money(drawer().expected)}"><b class="xl-only">${OUTLET.counter} Â· ${s.openedAt}</b><span class="sep xl-only"></span><span class="xlc">${icon('cash', 'sm')}</span><span><span class="xl-only">Cash In Drawer </span><b>${money(drawer().expected)}</b></span>${icon('chevronDown', 'xs')}</div>${state.popover === 'drawer' ? renderDrawerPop() : ''}</div>` : ''}
+    ${s ? `<div class="hanchor"><div class="hsession" data-act="popover" data-p="drawer" role="button" tabindex="0" title="${OUTLET.counter} · opened ${s.openedAt} · cash in drawer ${money(drawer().expected)}"><b class="xl-only">${OUTLET.counter} · ${s.openedAt}</b><span class="sep xl-only"></span><span class="xlc">${icon('cash', 'sm')}</span><span><span class="xl-only">Cash In Drawer </span><b>${money(drawer().expected)}</b></span>${icon('chevronDown', 'xs')}</div>${state.popover === 'drawer' ? renderDrawerPop() : ''}</div>` : ''}
     ${tab({ id: 'close', label: 'Close', icon: 'power', cls: 'hclose' })}
     <div class="hanchor">${connPill()}${state.popover === 'conn' ? renderConnPop() : ''}</div>
     <div class="hanchor"><button class="hwho" data-act="popover" data-p="cashier"><span class="avatar">${initials(c.name)}</span><span class="who"><b>${esc(c.name)}</b><span>${c.role}</span></span>${icon('chevronDown', 'sm')}</button>${state.popover === 'cashier' ? renderCashierPop() : ''}</div>
@@ -1938,8 +1870,8 @@ function renderConnPop() {
       <p class="help" style="margin:6px 0 0">${numbersNote(lvl)}</p>
     </div>
     <div class="pop-sec" style="border-top:1px solid var(--line);margin-top:8px">
-      <div class="kv"><span>Device</span><span>${OUTLET.device} Â· ${OUTLET.counterCode}</span></div>
-      <div class="kv"><span>Prices</span><span>${GROUPS[state.group].name} group Â· ${GROUPS[state.group].incl ? 'tax inclusive (b)' : 'tax exclusive (f)'}, set by HQ</span></div>
+      <div class="kv"><span>Device</span><span>${OUTLET.device} · ${OUTLET.counterCode}</span></div>
+      <div class="kv"><span>Prices</span><span>${GROUPS[state.group].name} group · ${GROUPS[state.group].incl ? 'tax inclusive (b)' : 'tax exclusive (f)'}, set by HQ</span></div>
     </div>
   </div>`;
 }
@@ -1951,9 +1883,9 @@ function renderDrawerPop() {
     <div class="pop-sec">
       <b style="font-size:15px">Cash In Drawer</b>
       <p class="help" style="margin:4px 0 10px">What the drawer should hold now. Close Counter compares it with the cash counted.</p>
-      <div class="kv"><span>Opening Float Â· ${s.openedAt}</span><span>${money(d.float)}</span></div>
+      <div class="kv"><span>Opening Float · ${s.openedAt}</span><span>${money(d.float)}</span></div>
       <div class="kv"><span>+ Cash Sales</span><span>${money(d.cashIn)}</span></div>
-      <div class="kv"><span>âˆ’ Cash Refunds And Voids</span><span>${money(d.cashOut)}</span></div>
+      <div class="kv"><span>− Cash Refunds And Voids</span><span>${money(d.cashOut)}</span></div>
       <div class="kv" style="border-top:1px dashed var(--line-strong);margin-top:6px;padding-top:9px"><span style="color:var(--ink);font-weight:650">Expected In Drawer</span><span style="font-size:16px">${money(d.expected)}</span></div>
     </div>
   </div>`;
@@ -1998,8 +1930,8 @@ function renderItems() {
       <button class="tbtn dashed" data-act="custom" title="Custom Item">${icon('plus', 'sm')}<span class="tl">Custom Item</span></button>
     </div>
     <div class="tiles-wrap" data-scroll="tiles">
-      ${hit ? `<button class="code-hit" data-act="addCode"><span class="code" style="font-size:13px;color:var(--brand-ink);font-weight:700">${esc(hit.size.code)}</span><span class="grow"><b>${esc(hit.item.name)}${hit.size.label ? ` Â· ${esc(hit.size.label)}` : ''}</b> Â· ${priceTag(groupPrice(hit.size))}</span>${hit.size.stock === 'out' ? '<span class="tag tag-red">Out Of Stock</span>' : '<span class="row" style="font-weight:650;gap:6px">Press <span class="kbd">Enter</span></span>'}</button>` : ''}
-      ${list.length ? `<div class="tiles">${list.map(t => renderTile(t, t === list.find(x => x.size.stock !== 'out'))).join('')}</div>` : `<div class="empty-tiles">${icon('search', 'xl')}<p style="margin:10px 0 0;font-weight:600;color:var(--ink-2)">Nothing matches â€œ${esc(state.q)}â€</p><p style="margin:4px 0 0">Try another name or short code, or add it as a custom item.</p></div>`}
+      ${hit ? `<button class="code-hit" data-act="addCode"><span class="code" style="font-size:13px;color:var(--brand-ink);font-weight:700">${esc(hit.size.code)}</span><span class="grow"><b>${esc(hit.item.name)}${hit.size.label ? ` · ${esc(hit.size.label)}` : ''}</b> · ${priceTag(groupPrice(hit.size))}</span>${hit.size.stock === 'out' ? '<span class="tag tag-red">Out Of Stock</span>' : '<span class="row" style="font-weight:650;gap:6px">Press <span class="kbd">Enter</span></span>'}</button>` : ''}
+      ${list.length ? `<div class="tiles">${list.map(t => renderTile(t, t === list.find(x => x.size.stock !== 'out'))).join('')}</div>` : `<div class="empty-tiles">${icon('search', 'xl')}<p style="margin:10px 0 0;font-weight:600;color:var(--ink-2)">Nothing matches “${esc(state.q)}”</p><p style="margin:4px 0 0">Try another name or short code, or add it as a custom item.</p></div>`}
     </div>
     <div class="items-foot">
       <span class="scs">${SHORTCUTS.map(([k, l, s]) => `<span class="sc"><span class="kbd">${k}</span><span class="wide-only">${l}</span><span class="compact-only">${s}</span></span>`).join('')}</span>
@@ -2051,14 +1983,14 @@ function renderTypeSection() {
 function renderCustSlot(o, t) {
   const c = custOf(o);
   if (c) {
-    const pts = t.cap ? `No Points ${t.cap.kind === 'daily' ? 'Today' : 'This Month'}` : c.points > 0 ? `${inr0.format(c.points)} Pts${t.earn ? ` Â· +${t.earn}` : ''}` : t.earn ? `New Â· +${t.earn} Pts` : 'New Â· 1 Pt Per â‚¹100';
-    return `<div class="custcard ${t.cap ? 'capped' : ''}"><span class="avatar">${custAvatar(c)}</span><button class="cmain" data-act="customer" title="${t.cap ? `Points limit reached: ${capText(t.cap)}. Set by HQ.` : `${c.name ? `+91 ${fmtPhone(o.cust.phone)} Â· ` : ''}${c.joined ? 'new customer' : `since ${c.since}`}`}"><b>${esc(c.name || fmtPhone(o.cust.phone))}</b><span class="meta">${pts}</span></button><button data-act="clearCust" aria-label="Remove customer">${icon('x', 'sm')}</button></div>`;
+    const pts = t.cap ? `No Points ${t.cap.kind === 'daily' ? 'Today' : 'This Month'}` : c.points > 0 ? `${inr0.format(c.points)} Pts${t.earn ? ` · +${t.earn}` : ''}` : t.earn ? `New · +${t.earn} Pts` : 'New · 1 Pt Per ₹100';
+    return `<div class="custcard ${t.cap ? 'capped' : ''}"><span class="avatar">${custAvatar(c)}</span><button class="cmain" data-act="customer" title="${t.cap ? `Points limit reached: ${capText(t.cap)}. Set by HQ.` : `${c.name ? `+91 ${fmtPhone(o.cust.phone)} · ` : ''}${c.joined ? 'new customer' : `since ${c.since}`}`}"><b>${esc(c.name || fmtPhone(o.cust.phone))}</b><span class="meta">${pts}</span></button><button data-act="clearCust" aria-label="Remove customer">${icon('x', 'sm')}</button></div>`;
   }
   if (o.cust.phone.length === 10) {
     return `<div class="custcard"><span class="avatar">${icon('chat', 'xs')}</span><button class="cmain" data-act="customer" title="Taken offline: the customer is found and the points added when the bill syncs"><b>${esc(o.cust.name || fmtPhone(o.cust.phone))}</b><span class="meta">Points Added On Sync</span></button><button data-act="clearCust" aria-label="Remove customer">${icon('x', 'sm')}</button></div>`;
   }
-  const sub = !state.online ? 'Points Added On Sync' : t.earnable ? `Earns +${t.earnable} Pts` : '1 Pt Per â‚¹100';
-  const lines = ['Ask for the WhatsApp number: the E-Bill is sent there, and every bill needs it.', `1 point for every â‚¹${LOYALTY.earnPer} spent, kept on that number.`, `1 point = â‚¹${LOYALTY.pointValue} off a later bill.`, `Up to ${LOYALTY.maxPercent}% of a bill can be paid with points, with a manager's PIN.`, `Points on up to ${LOYALTY.dailyLimit} bills a day and ${LOYALTY.monthlyLimit} a month per number.`];
+  const sub = !state.online ? 'Points Added On Sync' : t.earnable ? `Earns +${t.earnable} Pts` : '1 Pt Per ₹100';
+  const lines = ['Ask for the WhatsApp number: the E-Bill is sent there, and every bill needs it.', `1 point for every ₹${LOYALTY.earnPer} spent, kept on that number.`, `1 point = ₹${LOYALTY.pointValue} off a later bill.`, `Up to ${LOYALTY.maxPercent}% of a bill can be paid with points, with a manager's PIN.`, `Points on up to ${LOYALTY.dailyLimit} bills a day and ${LOYALTY.monthlyLimit} a month per number.`];
   const tip = `<span class="tip" tabindex="0" aria-label="Loyalty points. ${lines.join(' ')}">${icon('info', 'sm')}</span><span class="bubble" aria-hidden="true"><b>Loyalty Points</b>${lines.map(l => `<span>${l}</span>`).join('')}</span>`;
   return `<div class="askc"><button class="loyal" data-act="customer"><span class="ic wide-only">${icon('userPlus', 'sm')}</span><span class="lt"><b>Ask Customer Details?</b><span class="s">${sub}</span></span></button>${tip}</div>`;
 }
@@ -2067,8 +1999,8 @@ function renderLine(l) {
   const item = l.kind === 'product' ? MENU_BY_ID[l.itemId] : null;
   const editable = item && item.groups.length;
   const meta = l.kind === 'product'
-    ? `${l.sizeLabel ? esc(l.sizeLabel) + ' Â· ' : ''}<span class="code">${esc(l.code)}</span> Â· ${money(l.unit)}${editable ? ` <span style="color:var(--brand-ink)">${icon('pencil', 'xs')}</span>` : ''}`
-    : `Custom Item Â· ${money(l.unit)} Â· No Stock`;
+    ? `${l.sizeLabel ? esc(l.sizeLabel) + ' · ' : ''}<span class="code">${esc(l.code)}</span> · ${money(l.unit)}${editable ? ` <span style="color:var(--brand-ink)">${icon('pencil', 'xs')}</span>` : ''}`
+    : `Custom Item · ${money(l.unit)} · No Stock`;
   const ads = l.addons.map(a => `<div class="ad">+ ${esc(a.name)} <span>${a.price ? money(a.price) : 'free'}</span></div>`).join('');
   return `<div class="bline">
     <div class="info ${editable ? 'edit' : ''}" ${editable ? `data-act="editLine" data-id="${l.id}" role="button" tabindex="0"` : ''}><div class="nm">${esc(l.name)}</div><div class="mt">${meta}</div>${ads}</div>
@@ -2088,12 +2020,12 @@ function renderLastBill() {
   const fresh = lastBillShown !== rc.name;
   lastBillShown = rc.name;
   const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v}</span></div>`;
-  const cust = rc.cust ? `${esc(custLabel(rc.cust, rc.cust.phone))}${rc.t.earn ? ` Â· +${ptsLabel(rc.t.earn)}` : rc.t.cap ? ' Â· no points (limit reached)' : ''}` : '';
+  const cust = rc.cust ? `${esc(custLabel(rc.cust, rc.cust.phone))}${rc.t.earn ? ` · +${ptsLabel(rc.t.earn)}` : rc.t.cap ? ' · no points (limit reached)' : ''}` : '';
   return `<div class="lastbill ${fresh ? 'fresh' : ''}" role="status" aria-live="polite">
-    <div class="lb-head"><span class="lb-ic">${icon('check', 'lg')}</span><span class="stack grow"><b>Order Saved</b><span>Bill ${rc.name}${rc.offline ? ' Â· waiting to sync' : ''}</span></span><span class="lb-token" title="Call this number when the order is ready"><span>Token</span><b>${rc.token}</b></span></div>
+    <div class="lb-head"><span class="lb-ic">${icon('check', 'lg')}</span><span class="stack grow"><b>Order Saved</b><span>Bill ${rc.name}${rc.offline ? ' · waiting to sync' : ''}</span></span><span class="lb-token" title="Call this number when the order is ready"><span>Token</span><b>${rc.token}</b></span></div>
     ${rc.change > 0 ? `<div class="lb-ret"><span>${icon('cash', 'sm')}Return To Customer</span><b>${money(rc.change)}</b></div>` : ''}
     <div class="lb-body">
-      ${kv('Total', `${money(rc.t.total)} Â· ${esc(rc.method)}${rc.method === 'Cash' && rc.change > 0 ? ` Â· paid ${money(rc.paid)}` : ''}`)}
+      ${kv('Total', `${money(rc.t.total)} · ${esc(rc.method)}${rc.method === 'Cash' && rc.change > 0 ? ` · paid ${money(rc.paid)}` : ''}`)}
       ${cust ? kv('Customer', cust) : ''}
       ${rc.sent ? kv('E-Bill', `Sent to ${maskPhone(rc.sent)}`) : ''}
       ${kv('Printing', rc.printed ? 'Bill and KOT' : 'KOT only')}
@@ -2115,15 +2047,15 @@ function renderBill() {
   const rChips = [100, 200, 500];
   const left = [`<div title="Sub Total, excluding GST"><span>Sub Total <span class="faint wide-only">excl. GST</span></span><span>${money(t.subtotal)}</span></div>`];
   if (o.complimentary) {
-    left.push(`<div><span>Complimentary</span><span class="neg">âˆ’${money(t.discount)}</span></div>`);
+    left.push(`<div><span>Complimentary</span><span class="neg">−${money(t.discount)}</span></div>`);
   } else if (t.discount) {
-    left.push(`<div title="Discount: ${esc(o.discount.name)} ${discLabel(o.discount)}, set by HQ${o.discount.by ? `. Approved by ${esc(o.discount.by)}` : ''}"><span>${esc(o.discount.name)} ${discLabel(o.discount)}${o.discount.by ? ' âœ“' : ''}</span><span class="neg">âˆ’${money(t.discount)}</span></div>`);
+    left.push(`<div title="Discount: ${esc(o.discount.name)} ${discLabel(o.discount)}, set by HQ${o.discount.by ? `. Approved by ${esc(o.discount.by)}` : ''}"><span>${esc(o.discount.name)} ${discLabel(o.discount)}${o.discount.by ? ' ✓' : ''}</span><span class="neg">−${money(t.discount)}</span></div>`);
   }
   if (t.redemption) {
-    left.push(`<div><span>Loyalty ${t.points} Pts</span><span class="neg">âˆ’${money(t.redemption)}</span></div>`);
+    left.push(`<div><span>Loyalty ${t.points} Pts</span><span class="neg">−${money(t.redemption)}</span></div>`);
   }
   const kind = `${typeLabel(o.type)}${agg ? ` via ${PLATFORMS[o.via]}` : ''}`;
-  const chargeTip = o.complimentary ? 'Not charged on a complimentary bill' : charges.length ? `${charges.map(l => `${l.name} ${money(l.unit)}${t.incl ? ' incl. GST' : ' + GST'}`).join(' Â· ')}, set by HQ for ${kind}` : `No charges on ${kind}; charges are set by HQ`;
+  const chargeTip = o.complimentary ? 'Not charged on a complimentary bill' : charges.length ? `${charges.map(l => `${l.name} ${money(l.unit)}${t.incl ? ' incl. GST' : ' + GST'}`).join(' · ')}, set by HQ for ${kind}` : `No charges on ${kind}; charges are set by HQ`;
   const right = [`<div title="${esc(chargeTip)}"><span>Charges</span><span>${money(t.chargeTotal)}</span></div>`];
   right.push(`<div class="m"><span>CGST + SGST</span><span>+${money(t.tax)}</span></div>`);
   if (t.roundOff) {
@@ -2145,13 +2077,13 @@ function renderBill() {
     } else if (o.pay.method === 'cash') {
       const paid = o.pay.paid === '' ? null : Number(o.pay.paid);
       const diff = paid === null ? 0 : paid - t.total;
-      slot = `<label class="paybox ${paid !== null && has && diff < 0 ? 'need' : ''} ${has ? '' : 'dis'}"><span class="pcol grow"><span class="pk">Paid â‚¹</span><input id="paid" data-model="order.pay.paid" value="${esc(o.pay.paid)}" placeholder="${has ? inr0.format(t.total) : '0'}" inputmode="numeric" autocomplete="off" ${has ? '' : 'disabled'}></span>${paid !== null && has ? `<span class="pcol end"><span class="pk">${diff >= 0 ? 'Return' : 'Short'}</span><b class="ret ${diff >= 0 ? 'ok' : 'short'}">${money(Math.abs(diff))}</b></span>` : ''}</label>`;
+      slot = `<label class="paybox ${paid !== null && has && diff < 0 ? 'need' : ''} ${has ? '' : 'dis'}"><span class="pcol grow"><span class="pk">Paid ₹</span><input id="paid" data-model="order.pay.paid" value="${esc(o.pay.paid)}" placeholder="${has ? inr0.format(t.total) : '0'}" inputmode="numeric" autocomplete="off" ${has ? '' : 'disabled'}></span>${paid !== null && has ? `<span class="pcol end"><span class="pk">${diff >= 0 ? 'Return' : 'Short'}</span><b class="ret ${diff >= 0 ? 'ok' : 'short'}">${money(Math.abs(diff))}</b></span>` : ''}</label>`;
     } else {
       const info = { upi: ['qr', 'QR shows on the terminal', 'UPI QR shows on the HDFC terminal when you save'], card: ['card', 'Charged on the terminal', 'Card is charged on the HDFC terminal when you save'], part: ['split', 'Cash first, rest on the terminal', 'Cash part first, then the rest on the HDFC terminal'] }[o.pay.method];
       slot = `<div class="payslot info" title="${info[2]}">${icon(info[0], 'sm')}<span>${info[1]}</span></div>`;
     }
     const top = o.complimentary
-      ? `<div class="paynote slim">${icon('gift', 'sm')}<span>Complimentary Â· approved by ${esc(o.complimentary.by)}</span></div>`
+      ? `<div class="paynote slim">${icon('gift', 'sm')}<span>Complimentary · approved by ${esc(o.complimentary.by)}</span></div>`
       : `<div class="crow"><span class="lbl">Pay By</span>${methods.map(m => `<button class="radio ${o.pay.method === m.id ? 'on' : ''}" data-act="method" data-m="${m.id}" ${m.online && !state.online ? 'disabled title="Needs a connection"' : ''}><i></i>${m.label}</button>`).join('')}</div>`;
     payZone = `<div class="payzone">${top}<div class="payrow">${renderCustSlot(o, t)}${slot}</div></div>`;
   }
@@ -2160,17 +2092,17 @@ function renderBill() {
   const blocked = has && reason ? 'blocked' : '';
   const saveAttr = !has ? 'disabled' : reason ? `aria-disabled="true" title="${esc(reason)}"` : '';
   return `<aside class="bill ${state.billOpen ? 'open' : ''}">
-    <div class="bill-top"><button data-act="billClose" aria-label="Back to the items">${icon('chevronDown')}</button><b>Bill</b><span>${has ? `${t.items} Item${t.items === 1 ? '' : 's'} Â· Token ${state.nextToken}` : 'Empty'}</span></div>
+    <div class="bill-top"><button data-act="billClose" aria-label="Back to the items">${icon('chevronDown')}</button><b>Bill</b><span>${has ? `${t.items} Item${t.items === 1 ? '' : 's'} · Token ${state.nextToken}` : 'Empty'}</span></div>
     <div class="btabs">${TYPES.map(ty => `<button class="${o.type === ty.id ? 'active' : ''}" data-act="otype" data-t="${ty.id}" ${ty.online && !state.online ? 'disabled title="Needs a connection"' : ''}>${ty.label}</button>`).join('')}</div>
     <div class="bmid ${tall ? 'scroll' : ''}" ${tall ? 'data-scroll="bill"' : ''}>
     ${renderTypeSection()}
     ${has ? `<div class="bhead"><span>Items</span><span>Qty</span><span>Price</span><span></span></div><div class="blines" ${tall ? '' : 'data-scroll="bill"'}>${items.map(renderLine).join('')}</div>` : `<div class="bempty ${state.lastBill ? 'saved' : ''}">${renderLastBill()}${state.lastBill ? '<span class="next">Next bill: tap an item or type its short code.</span>' : `<div class="ic">${icon('receipt', 'lg')}</div><b>New Bill</b><span>Tap an item, or type its short code and press Enter.</span>`}</div>`}
     </div>
     <div class="bfoot">
-      <div class="crow"><span class="lbl">Disc.</span><button class="dpick ${o.discount ? 'on' : ''}" data-act="discount" ${has && !o.complimentary ? '' : 'disabled'} aria-label="Discount: ${o.discount ? esc(o.discount.name) : 'none'}. Choose one set by HQ">${icon('percent', 'sm')}<span class="dn">${o.complimentary ? 'Complimentary Bill' : o.discount ? `${esc(o.discount.name)} ${discLabel(o.discount)}${o.discount.by ? ' âœ“' : ''}` : 'No Discount'}</span><span class="dv">${o.discount ? `âˆ’${money(t.discount)}` : o.complimentary ? '' : 'Choose'}</span>${icon('chevronDown', 'xs')}</button><button class="ch gift ${o.complimentary ? 'on' : ''}" data-act="complimentary" ${has ? '' : 'disabled'} aria-pressed="${!!o.complimentary}" aria-label="Complimentary" title="${o.complimentary ? `Complimentary Â· approved by ${esc(o.complimentary.by)}. Tap to remove.` : 'Complimentary: the whole bill free, with a manager PIN'}">${icon('gift', 'sm')}</button></div>
+      <div class="crow"><span class="lbl">Disc.</span><button class="dpick ${o.discount ? 'on' : ''}" data-act="discount" ${has && !o.complimentary ? '' : 'disabled'} aria-label="Discount: ${o.discount ? esc(o.discount.name) : 'none'}. Choose one set by HQ">${icon('percent', 'sm')}<span class="dn">${o.complimentary ? 'Complimentary Bill' : o.discount ? `${esc(o.discount.name)} ${discLabel(o.discount)}${o.discount.by ? ' ✓' : ''}` : 'No Discount'}</span><span class="dv">${o.discount ? `−${money(t.discount)}` : o.complimentary ? '' : 'Choose'}</span>${icon('chevronDown', 'xs')}</button><button class="ch gift ${o.complimentary ? 'on' : ''}" data-act="complimentary" ${has ? '' : 'disabled'} aria-pressed="${!!o.complimentary}" aria-label="Complimentary" title="${o.complimentary ? `Complimentary · approved by ${esc(o.complimentary.by)}. Tap to remove.` : 'Complimentary: the whole bill free, with a manager PIN'}">${icon('gift', 'sm')}</button></div>
       ${c && c.points > 0 && !agg ? `<div class="crow"><span class="lbl">Redeem</span><button class="ch ${!o.redeem ? 'on' : ''}" data-act="redeem" data-v="0" ${has ? '' : 'disabled'}>None</button>${rChips.map(v => `<button class="ch ${o.redeem === v ? 'on' : ''}" data-act="redeem" data-v="${v}" ${has && v <= t.redeemMax && state.online ? '' : 'disabled'}>${v}</button>`).join('')}<button class="ch ${o.redeem && !rChips.includes(o.redeem) ? 'on' : ''}" data-act="redeem" data-v="${t.redeemMax}" ${has && t.redeemMax > 0 && state.online ? '' : 'disabled'}>Max${t.redeemMax && has ? ` ${t.redeemMax}` : ''}</button><span class="end" style="color:var(--green-ink)">${t.earn ? `+${t.earn} Pts` : ''}</span></div>` : ''}
       <div class="tgrid"><div class="stack" style="gap:4px">${left.join('')}</div><div class="stack" style="gap:4px">${right.join('')}</div></div>
-      <div class="totalbar"><span class="row" style="gap:10px"><span class="k">Total</span>${t.earn ? `<span class="earn">+${t.earn} Pts</span>` : ''}<span class="mode" title="Set by HQ on the outlet group (Outlet Groups â†’ GST on prices)">${t.incl ? 'Incl. GST (b)' : 'GST Extra (f)'}</span></span><span class="v">${money(t.total)}</span></div>
+      <div class="totalbar"><span class="row" style="gap:10px"><span class="k">Total</span>${t.earn ? `<span class="earn">+${t.earn} Pts</span>` : ''}<span class="mode" title="Set by HQ on the outlet group (Outlet Groups → GST on prices)">${t.incl ? 'Incl. GST (b)' : 'GST Extra (f)'}</span></span><span class="v">${money(t.total)}</span></div>
       ${payZone}
       <div class="acts">
         <button class="act p ${blocked}" data-act="save" data-mode="print" ${saveAttr}>Save &amp; Print</button>
@@ -2212,10 +2144,11 @@ function renderKot(rc) {
   const lines = rc.lines.filter(l => l.kind !== 'charge');
   const rows = lines.map(l => `<div class="kq"><span class="b">${l.qty}</span><span><b>${esc(l.name)}${l.sizeLabel ? ` [${esc(l.sizeLabel)}]` : ''}</b>${l.addons.map(a => `<div>+ ${esc(a.name)}</div>`).join('')}</span></div>`).join('');
   return `<div class="paper kot">
+    <div class="c co">${OUTLET.printBrand}</div>
     <div class="kot-h">KOT</div>
     <div class="c">Token No.</div>
     <div class="kot-t">${rc.token}</div>
-    <div class="c b">${typeLabel}${rc.agg ? ` Â· ${rc.agg.platform} ${esc(rc.agg.ref)}` : ''}</div>
+    <div class="c b">${typeLabel}${rc.agg ? ` · ${rc.agg.platform} ${esc(rc.agg.ref)}` : ''}</div>
     <hr>
     <div class="r"><span>${rc.pdate} ${rc.ptime}</span><span>Bill No.: ${rc.name}</span></div>
     <div class="r"><span>Cashier: ${esc(rc.cashier.split(' ')[0])}</span>${rc.cust && rc.cust.name ? `<span>Name: ${esc(rc.cust.name)}</span>` : ''}</div>
@@ -2252,7 +2185,7 @@ function renderPaper(rc) {
   return `<div class="paper">
     ${rc.state === 'voided' ? '<div class="c" style="margin-bottom:6px"><span class="stamp">VOIDED</span></div>' : ''}
     ${rc.agg ? '<div class="paidh">PAID</div>' : ''}
-    <div class="c"><div class="co">${OUTLET.legal}</div>${OUTLET.address.map(a => `<div>${a}</div>`).join('')}<div>${OUTLET.phone}</div><div>GSTIN- ${OUTLET.gstin}</div><div>FSSAI - ${OUTLET.fssai}</div></div>
+    <div class="c"><div class="co">${OUTLET.printBrand} Foods Pvt. Ltd.</div>${OUTLET.address.map(a => `<div>${a}</div>`).join('')}<div>${OUTLET.phone}</div><div>GSTIN- ${OUTLET.gstin}</div><div>FSSAI - ${OUTLET.fssai}</div></div>
     <hr>
     ${rc.agg ? `<div class="b">From ${rc.agg.platform}[${esc(rc.agg.ref)}]</div><div class="b">OTP: ${esc(rc.agg.otp)}</div><hr>` : ''}
     ${rc.cust ? `<div>${!rc.cust.name ? `M: ${rc.cust.phone}` : rc.cust.phone ? `Name: ${esc(rc.cust.name)} (M: ${rc.cust.phone})` : `Name: ${esc(rc.cust.name)}`}</div>${rc.ship ? `<div>Adr: ${esc(rc.ship.address)}</div>` : ''}<hr>` : ''}
@@ -2271,10 +2204,10 @@ function renderPaper(rc) {
     ${taxRows}
     <hr>
     <div class="rt"><span></span><span>Round off</span><span></span><span>${t.roundOff < 0 ? '-' : ''}${billAmt(Math.abs(t.roundOff))}</span></div>
-    <div class="gt"><span>Grand Total</span><span>â‚¹ ${billAmt(t.total)}</span></div>
+    <div class="gt"><span>Grand Total</span><span>₹ ${billAmt(t.total)}</span></div>
     <hr>
     ${rc.complimentary ? '<div class="c"><span class="stamp">COMPLIMENTARY</span></div>' : `<div>Paid via ${esc(paidVia)}</div>`}
-    ${rc.cust && t.earn ? `<div>Loyalty: +${t.earn} pts Â· balance ${inr0.format(rc.balance)} pts</div>` : rc.cust && t.cap ? `<div>Loyalty: no points on this bill (${t.cap.kind} limit reached)</div>` : ''}
+    ${rc.cust && t.earn ? `<div>Loyalty: +${t.earn} pts · balance ${inr0.format(rc.balance)} pts</div>` : rc.cust && t.cap ? `<div>Loyalty: no points on this bill (${t.cap.kind} limit reached)</div>` : ''}
     ${rc.agg ? `<hr><div class="b">Tax to be paid under section 9(5) by Eco</div><hr><div class="c b">Scan to Mark food ready</div><div class="barcode">${barcodeSvg(rc.agg.ref)}<span>${esc(rc.agg.ref)}</span></div><div class="c">Pickup barcode for ${rc.agg.platform} delivery partner</div>` : ''}
     <hr>
     <div class="c">FSSAI Lic No. ${OUTLET.fssai}</div>
@@ -2288,18 +2221,18 @@ function renderOpenCounter() {
     <div class="card-xl">
       <h2>Open ${OUTLET.counter}</h2>
       <p class="muted" style="margin:6px 0 20px">Sales are blocked while the counter is closed. Count the cash in the drawer and enter it as the opening float.</p>
-      <div class="field float-amount"><label for="float">Opening Float (Cash In Drawer)</label><div class="input-prefix"><span>â‚¹</span><input class="input num" id="float" data-model="openFloat" value="${esc(state.openFloat)}" inputmode="numeric"></div></div>
+      <div class="field float-amount"><label for="float">Opening Float (Cash In Drawer)</label><div class="input-prefix"><span>₹</span><input class="input num" id="float" data-model="openFloat" value="${esc(state.openFloat)}" inputmode="numeric"></div></div>
       <div class="quick-row" style="margin-top:10px">${quick.map(v => `<button class="${state.openFloat === v ? 'active' : ''}" data-act="float" data-v="${v}">${money(Number(v))}</button>`).join('')}</div>
-      <div class="field" style="margin-top:16px"><label for="remarks">Remarks <span class="faint" style="font-weight:500">(Optional)</span></label><input class="input" id="remarks" data-model="openRemarks" value="${esc(state.openRemarks)}" placeholder="e.g. â‚¹500 in coins"></div>
+      <div class="field" style="margin-top:16px"><label for="remarks">Remarks <span class="faint" style="font-weight:500">(Optional)</span></label><input class="input" id="remarks" data-model="openRemarks" value="${esc(state.openRemarks)}" placeholder="e.g. ₹500 in coins"></div>
       ${state.online ? '' : `<div class="note note-warn" style="margin-top:16px">${icon('offline', 'sm')}<span>Opening the counter needs a connection, so HQ knows the session has started.</span></div>`}
       <button class="btn btn-primary btn-lg btn-block" style="margin-top:20px" data-act="openCounter" ${state.online && state.openFloat !== '' ? '' : 'disabled'}>Open Counter With ${money(Number(state.openFloat || 0))}</button>
-      <p class="help" style="text-align:center;margin:12px 0 0"><span data-clock="long"></span> Â· will be opened by ${esc(state.cashier.name)}</p>
+      <p class="help" style="text-align:center;margin:12px 0 0"><span data-clock="long"></span> · will be opened by ${esc(state.cashier.name)}</p>
     </div>
     <div>
       ${(() => {
         const z = lastClosing();
         return `<div class="side-card">
-        <div class="eyebrow">Last Closing Â· ${dateFmt(z.closedAt)}, ${timeFmt(z.closedAt)}</div>
+        <div class="eyebrow">Last Closing · ${dateFmt(z.closedAt)}, ${timeFmt(z.closedAt)}</div>
         <div class="kv" style="margin-top:8px"><span>Closed By</span><span>${esc(z.closedBy)}</span></div>
         <div class="kv"><span>Expected Cash</span><span>${money(z.expected)}</span></div>
         <div class="kv"><span>Counted Cash</span><span>${money(z.counted)}</span></div>
@@ -2333,11 +2266,11 @@ function renderHeldCard(h) {
   const c = custOf(o);
   const items = o.lines.filter(l => l.kind !== 'charge');
   const charges = o.lines.filter(l => l.kind === 'charge');
-  const via = viaPlatform(o) ? ` Â· ${PLATFORMS[o.via]}` : '';
+  const via = viaPlatform(o) ? ` · ${PLATFORMS[o.via]}` : '';
   return `<article class="hcard">
     <div class="hc-top"><span class="hc-ic">${icon('pauseCircle')}</span><span class="stack grow" style="min-width:0"><b title="${esc(h.label)}">${esc(h.label)}</b><span class="help">Held at ${timeFmt(h.at)} by ${esc(firstName(h.cashier))}</span></span><span class="tag tag-grey">${typeLabel(o.type)}${via}</span></div>
-    ${c ? `<div class="cust-chip"><span class="avatar">${custAvatar(c)}</span><span class="stack"><b>${esc(custLabel(c, o.cust.phone))}</b><span>${c.points ? `${inr0.format(c.points)} Pts Â· ` : ''}+${t.earn} Pts On This Bill</span></span></div>` : ''}
-    <div class="hc-lines">${items.slice(0, 3).map(l => `<div><span class="q">${l.qty}Ã—</span><span class="n">${esc(l.name)}${l.sizeLabel ? ` Â· ${esc(l.sizeLabel)}` : ''}${l.addons.length ? ` + ${l.addons.map(a => esc(a.name)).join(', ')}` : ''}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}${items.length > 3 ? `<span class="more">+ ${items.length - 3} more</span>` : ''}${charges.length ? `<span class="more">${charges.map(l => `${esc(l.name)} ${money(l.unit)}`).join(' Â· ')}</span>` : ''}</div>
+    ${c ? `<div class="cust-chip"><span class="avatar">${custAvatar(c)}</span><span class="stack"><b>${esc(custLabel(c, o.cust.phone))}</b><span>${c.points ? `${inr0.format(c.points)} Pts · ` : ''}+${t.earn} Pts On This Bill</span></span></div>` : ''}
+    <div class="hc-lines">${items.slice(0, 3).map(l => `<div><span class="q">${l.qty}×</span><span class="n">${esc(l.name)}${l.sizeLabel ? ` · ${esc(l.sizeLabel)}` : ''}${l.addons.length ? ` + ${l.addons.map(a => esc(a.name)).join(', ')}` : ''}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}${items.length > 3 ? `<span class="more">+ ${items.length - 3} more</span>` : ''}${charges.length ? `<span class="more">${charges.map(l => `${esc(l.name)} ${money(l.unit)}`).join(' · ')}</span>` : ''}</div>
     <div class="hc-foot"><span class="stack"><span class="k">${t.items} Item${t.items === 1 ? '' : 's'}</span><b>${money(t.total)}</b></span><span class="grow"></span><button class="btn btn-ghost btn-sm danger" data-act="delHeld" data-id="${h.id}">${icon('trash', 'sm')}Delete</button><button class="btn btn-primary btn-sm" data-act="resumeHeld" data-id="${h.id}">${icon('arrowRight', 'sm')}Resume</button></div>
   </article>`;
 }
@@ -2393,7 +2326,7 @@ function renderSales() {
   return `<div class="sales">
     <div class="sbar">
       <div class="seg"><button class="${today ? 'active' : ''}" data-act="sv" data-v="today">Today</button><button class="${today ? '' : 'active'}" data-act="sv" data-v="history">${icon('calendar', 'sm')}History</button></div>
-      ${today ? `<span class="when narrow-hide"><b>${dateFmt(day)}</b> Â· ${OUTLET.counter} Â· ${state.online ? 'on this device and HQ' : 'on this device'}${queued() ? ` Â· <span style="color:var(--amber-ink);font-weight:650">${queued()} waiting to sync</span>` : ''}</span>` : `<div class="days">${dayChips}<input type="date" id="sdate" data-model="sdate" value="${state.sday > 4 ? dayDate(state.sday).toISOString().slice(0, 10) : ''}" min="${minDate}" max="${maxDate}" class="${!today && state.sday > 4 ? 'on' : ''}" aria-label="Pick a date" ${state.online ? '' : 'disabled'}></div>`}
+      ${today ? `<span class="when narrow-hide"><b>${dateFmt(day)}</b> · ${OUTLET.counter} · ${state.online ? 'on this device and HQ' : 'on this device'}${queued() ? ` · <span style="color:var(--amber-ink);font-weight:650">${queued()} waiting to sync</span>` : ''}</span>` : `<div class="days">${dayChips}<input type="date" id="sdate" data-model="sdate" value="${state.sday > 4 ? dayDate(state.sday).toISOString().slice(0, 10) : ''}" min="${minDate}" max="${maxDate}" class="${!today && state.sday > 4 ? 'on' : ''}" aria-label="Pick a date" ${state.online ? '' : 'disabled'}></div>`}
       <label class="search">${icon('search')}<input id="sq" data-model="sq" value="${esc(state.sq)}" placeholder="Search by bill, mobile or name" autocomplete="off">${state.sq ? `<button class="btn btn-ghost btn-sm" data-act="clearSq" style="height:28px;padding:0 6px" aria-label="Clear">${icon('x', 'sm')}</button>` : ''}</label>
     </div>
     <div class="sbody">
@@ -2412,16 +2345,16 @@ function renderSaleRow(r, sel) {
   if (r.kind === 'refund') {
     return `<button class="srow ${on ? 'on' : ''}" data-act="selSale" data-name="${r.name}" tabindex="${tabindex}">
       <span class="tm"><b>${r.time}</b><span>Refund</span></span>
-      <span class="mn"><span class="top"><span class="no">${r.name}</span><span class="tag tag-amber">Refund</span></span><span class="sub">Of ${r.refundOf.slice(-6)} Â· ${r.items} Item${r.items === 1 ? '' : 's'} Â· ${esc(r.reason)}</span></span>
+      <span class="mn"><span class="top"><span class="no">${r.name}</span><span class="tag tag-amber">Refund</span></span><span class="sub">Of ${r.refundOf.slice(-6)} · ${r.items} Item${r.items === 1 ? '' : 's'} · ${esc(r.reason)}</span></span>
       <span><span class="mchip">${icon(METHOD_ICON[r.method], 'xs')}${r.method}</span></span>
-      <span class="am neg">âˆ’${money(r.amount)}<small>${r.method}</small></span>
+      <span class="am neg">−${money(r.amount)}<small>${r.method}</small></span>
     </button>`;
   }
   const who = r.agg ? `${r.agg.platform} ${r.agg.ref}` : r.cust ? (r.cust.name || `+91 ${fmtPhone(r.cust.phone)}`) : '';
   const tag = r.state === 'voided' ? '<span class="tag tag-red">Voided</span>' : r.state === 'refunded' ? '<span class="tag tag-amber">Refunded</span>' : r.state === 'partially_refunded' ? '<span class="tag tag-amber">Part Refunded</span>' : r.complimentary ? '<span class="tag tag-brand">Complimentary</span>' : '';
   return `<button class="srow ${on ? 'on' : ''}" data-act="selSale" data-name="${r.name}" tabindex="${tabindex}">
     <span class="tm"><b>${r.time}</b><span>Token ${r.token}</span></span>
-    <span class="mn"><span class="top"><span class="no">${r.name}</span>${tag}${r.offline ? '<span class="tag tag-amber">Waiting To Sync</span>' : ''}</span><span class="sub">${esc(who)}${who ? ' Â· ' : ''}${r.t.items} Item${r.t.items === 1 ? '' : 's'} Â· ${typeLabel(r.type)}</span></span>
+    <span class="mn"><span class="top"><span class="no">${r.name}</span>${tag}${r.offline ? '<span class="tag tag-amber">Waiting To Sync</span>' : ''}</span><span class="sub">${esc(who)}${who ? ' · ' : ''}${r.t.items} Item${r.t.items === 1 ? '' : 's'} · ${typeLabel(r.type)}</span></span>
     <span>${r.complimentary ? '' : `<span class="mchip">${icon(METHOD_ICON[r.method], 'xs')}${r.method === 'Cash + UPI/Card' ? 'Part' : r.method}</span>`}</span>
     <span class="am ${r.state === 'voided' ? 'void' : ''}">${money(r.t.total)}<small>${r.complimentary ? 'Complimentary' : r.method === 'Cash + UPI/Card' ? 'Part' : r.method}</small></span>
   </button>`;
@@ -2433,7 +2366,7 @@ function custBlock(cust) {
   }
   const c = CUSTOMERS[cust.phone];
   const name = cust.name || (c && c.name) || '';
-  return `<div class="cust-chip"><span class="avatar">${name ? initials(name) : icon('user', 'sm')}</span><span class="stack"><b>${esc(name || `+91 ${fmtPhone(cust.phone)}`)}</b><span>${name ? `+91 ${fmtPhone(cust.phone)}` : 'No name given'}${c ? ` Â· ${inr0.format(c.points)} Pts` : ''}</span></span>${c ? `<button class="btn btn-ghost btn-sm" style="height:30px;padding:0 8px;color:inherit" data-act="ledger" data-phone="${cust.phone}" ${state.online ? '' : 'disabled title="Needs a connection"'}>Points History</button>` : ''}</div>`;
+  return `<div class="cust-chip"><span class="avatar">${name ? initials(name) : icon('user', 'sm')}</span><span class="stack"><b>${esc(name || `+91 ${fmtPhone(cust.phone)}`)}</b><span>${name ? `+91 ${fmtPhone(cust.phone)}` : 'No name given'}${c ? ` · ${inr0.format(c.points)} Pts` : ''}</span></span>${c ? `<button class="btn btn-ghost btn-sm" style="height:30px;padding:0 8px;color:inherit" data-act="ledger" data-phone="${cust.phone}" ${state.online ? '' : 'disabled title="Needs a connection"'}>Points History</button>` : ''}</div>`;
 }
 
 function renderSaleDetail(r, today) {
@@ -2446,12 +2379,12 @@ function renderSaleDetail(r, today) {
   const t = r.t;
   const online = state.online;
   const status = r.state === 'voided' ? '<span class="tag tag-red">Voided</span>' : r.state === 'refunded' ? '<span class="tag tag-amber">Refunded</span>' : r.state === 'partially_refunded' ? '<span class="tag tag-amber">Part Refunded</span>' : r.complimentary ? '<span class="tag tag-brand">Complimentary</span>' : '<span class="tag tag-green">Paid</span>';
-  const items = r.lines.filter(l => l.kind !== 'charge').map(l => `<div class="sd-line"><span class="q">${l.qty}Ã—</span><span><span>${esc(l.name)}${l.sizeLabel ? ` Â· ${esc(l.sizeLabel)}` : ''}${r.refunded[l.id] ? `<span class="tag tag-amber">${r.refunded[l.id]} Refunded</span>` : ''}</span>${l.addons.map(a => `<div class="ad">+ ${esc(a.name)}</div>`).join('')}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('');
+  const items = r.lines.filter(l => l.kind !== 'charge').map(l => `<div class="sd-line"><span class="q">${l.qty}×</span><span><span>${esc(l.name)}${l.sizeLabel ? ` · ${esc(l.sizeLabel)}` : ''}${r.refunded[l.id] ? `<span class="tag tag-amber">${r.refunded[l.id]} Refunded</span>` : ''}</span>${l.addons.map(a => `<div class="ad">+ ${esc(a.name)}</div>`).join('')}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('');
   const kv = (k, v, cls = '') => `<div class="kv ${cls}"><span>${k}</span><span>${v}</span></div>`;
   const totals = [
     kv('Sub Total <span class="faint">excl. GST</span>', money(t.subtotal)),
-    r.complimentary ? kv(`Complimentary Â· ${esc(r.compBy)}`, `âˆ’${money(t.discount)}`) : t.discount ? kv(`${r.discName ? esc(r.discName) : 'Discount'}${r.discBy ? ` Â· ${esc(r.discBy)}` : ''}`, `âˆ’${money(t.discount)}`) : '',
-    t.redemption ? kv(`Loyalty ${t.points} Pts`, `âˆ’${money(t.redemption)}`) : '',
+    r.complimentary ? kv(`Complimentary · ${esc(r.compBy)}`, `−${money(t.discount)}`) : t.discount ? kv(`${r.discName ? esc(r.discName) : 'Discount'}${r.discBy ? ` · ${esc(r.discBy)}` : ''}`, `−${money(t.discount)}`) : '',
+    t.redemption ? kv(`Loyalty ${t.points} Pts`, `−${money(t.redemption)}`) : '',
     t.chargeTotal ? kv(t.chargeRows.map(x => esc(x.line.name)).join(' + '), `+${money(t.chargeTotal)}`) : '',
     kv('CGST + SGST', `+${money(t.tax)}`),
     t.roundOff ? kv('Round Off', `${t.roundOff > 0 ? '+' : ''}${money2(t.roundOff)}`) : '',
@@ -2459,19 +2392,19 @@ function renderSaleDetail(r, today) {
   ].join('');
   let pay;
   if (r.agg) {
-    pay = kv('Paid On', `${r.agg.platform} Â· GST u/s 9(5)`) + kv('Order ID Â· OTP', `<span class="mono">${esc(r.agg.ref)}</span> Â· ${esc(r.agg.otp)}`);
+    pay = kv('Paid On', `${r.agg.platform} · GST u/s 9(5)`) + kv('Order ID · OTP', `<span class="mono">${esc(r.agg.ref)}</span> · ${esc(r.agg.otp)}`);
   } else if (r.complimentary) {
     pay = kv('Paid By', 'Nothing to collect');
   } else if (r.method === 'Cash') {
-    pay = kv('Paid By', `Cash Â· ${money(r.paid)}`) + (r.change > 0 ? kv('Returned', money(r.change)) : '');
+    pay = kv('Paid By', `Cash · ${money(r.paid)}`) + (r.change > 0 ? kv('Returned', money(r.change)) : '');
   } else if (r.parts.cash && r.parts.card) {
     pay = kv('Paid By', `Cash ${money(r.parts.cash)} + Terminal ${money(r.parts.card)}`) + (r.ref ? kv('Terminal', `<span class="mono">${esc(r.ref)}</span>`) : '');
   } else {
     pay = kv('Paid By', r.method) + (r.ref ? kv('Terminal', `<span class="mono">${esc(r.ref)}</span>`) : '');
   }
   const links = [
-    ...r.refunds.map(n => { const rf = state.sales.find(x => x.name === n); return rf ? `<button class="sd-link" data-act="openOrig" data-name="${rf.name}" data-k="0">${icon('undo', 'sm')}<span class="grow">Refund <span class="mono">${rf.name}</span> Â· ${rf.time} Â· ${esc(firstName(rf.by))}</span><b>âˆ’${money(rf.amount)}</b></button>` : ''; }),
-    r.void ? `<div class="sd-link red">${icon('ban', 'sm')}<span class="grow">Voided at ${r.void.time} by ${esc(r.void.by)} Â· ${esc(r.void.reason)}${r.void.note ? ` Â· ${esc(r.void.note)}` : ''}</span></div>` : ''
+    ...r.refunds.map(n => { const rf = state.sales.find(x => x.name === n); return rf ? `<button class="sd-link" data-act="openOrig" data-name="${rf.name}" data-k="0">${icon('undo', 'sm')}<span class="grow">Refund <span class="mono">${rf.name}</span> · ${rf.time} · ${esc(firstName(rf.by))}</span><b>−${money(rf.amount)}</b></button>` : ''; }),
+    r.void ? `<div class="sd-link red">${icon('ban', 'sm')}<span class="grow">Voided at ${r.void.time} by ${esc(r.void.by)} · ${esc(r.void.reason)}${r.void.note ? ` · ${esc(r.void.note)}` : ''}</span></div>` : ''
   ].join('');
   const sale = r.state !== 'voided';
   const refundable = r.lines.some(l => l.kind !== 'charge' && l.qty - (r.refunded[l.id] || 0) > 0);
@@ -2479,14 +2412,14 @@ function renderSaleDetail(r, today) {
   const voidWhy = !today ? 'Only today\'s bills can be voided; refund it instead' : !sale ? 'Already voided' : r.refunds.length ? 'A bill with a refund cannot be voided' : !online ? 'Voids need a connection' : '';
   const ebillWhy = r.agg ? 'Sent by the platform' : !sale ? 'A voided bill is not sent' : !online ? 'Needs a connection' : '';
   return `<aside class="sdet ${state.detOpen ? 'open' : ''}">
-    <div class="sd-head"><button class="sd-back" data-act="detClose" aria-label="Back to the list">${icon('arrowLeft')}</button><div class="grow" style="min-width:0"><div class="between"><span class="sd-no">${r.name}</span><span class="row" style="gap:6px">${r.offline ? `<span class="tag ${r.syncError ? 'tag-red' : 'tag-amber'}">${r.syncError ? 'Not Synced' : 'Waiting To Sync'}</span>` : ''}${status}</span></div><div class="sd-meta">${dateFmt(r.at)}, ${r.time} Â· Token ${r.token} Â· ${typeLabel(r.type)} Â· ${esc(r.cashier)}</div></div></div>
+    <div class="sd-head"><button class="sd-back" data-act="detClose" aria-label="Back to the list">${icon('arrowLeft')}</button><div class="grow" style="min-width:0"><div class="between"><span class="sd-no">${r.name}</span><span class="row" style="gap:6px">${r.offline ? `<span class="tag ${r.syncError ? 'tag-red' : 'tag-amber'}">${r.syncError ? 'Not Synced' : 'Waiting To Sync'}</span>` : ''}${status}</span></div><div class="sd-meta">${dateFmt(r.at)}, ${r.time} · Token ${r.token} · ${typeLabel(r.type)} · ${esc(r.cashier)}</div></div></div>
     <div class="sd-body" data-scroll="sdet">
       ${links ? `<div class="sd-links">${links}</div>` : ''}
       ${custBlock(r.cust)}
       ${r.ship ? `<div class="kv" style="padding:0"><span>Delivery Address</span><span>${esc(r.ship.address)}</span></div>` : ''}
       <div class="sd-sec"><span class="eyebrow">Items</span>${items}</div>
       <div class="sd-sec">${totals}</div>
-      <div class="sd-sec"><span class="eyebrow">Payment</span>${pay}${r.cust && (t.earn || t.points) ? kv('Loyalty', `${t.earn ? `+${ptsLabel(t.earn)} earned` : ''}${t.earn && t.points ? ' Â· ' : ''}${t.points ? `${ptsLabel(t.points)} redeemed` : ''}`) : ''}${kv('E-Bill', r.sent ? `Sent to ${maskPhone(r.sent)}` : 'Not sent')}${kv('Bill Â· KOT', `Printed ${r.printed ? 'once' : 'never'} Â· KOT ${r.kot === 1 ? 'once' : `${r.kot} times`}`)}</div>
+      <div class="sd-sec"><span class="eyebrow">Payment</span>${pay}${r.cust && (t.earn || t.points) ? kv('Loyalty', `${t.earn ? `+${ptsLabel(t.earn)} earned` : ''}${t.earn && t.points ? ' · ' : ''}${t.points ? `${ptsLabel(t.points)} redeemed` : ''}`) : ''}${kv('E-Bill', r.sent ? `Sent to ${maskPhone(r.sent)}` : 'Not sent')}${kv('Bill · KOT', `Printed ${r.printed ? 'once' : 'never'} · KOT ${r.kot === 1 ? 'once' : `${r.kot} times`}`)}</div>
     </div>
     <div class="sd-acts">
       <button class="sact" data-act="viewBill" data-name="${r.name}">${icon('eye', 'sm')}View Bill</button>
@@ -2502,13 +2435,13 @@ function renderSaleDetail(r, today) {
 function renderRefundDetail(r) {
   const kv = (k, v, cls = '') => `<div class="kv ${cls}"><span>${k}</span><span>${v}</span></div>`;
   return `<aside class="sdet ${state.detOpen ? 'open' : ''}">
-    <div class="sd-head"><button class="sd-back" data-act="detClose" aria-label="Back to the list">${icon('arrowLeft')}</button><div class="grow" style="min-width:0"><div class="between"><span class="sd-no">${r.name}</span><span class="tag tag-amber">Refund</span></div><div class="sd-meta">${dateFmt(r.at)}, ${r.time} Â· ${esc(r.cashier)} Â· approved by ${esc(r.by)}</div></div></div>
+    <div class="sd-head"><button class="sd-back" data-act="detClose" aria-label="Back to the list">${icon('arrowLeft')}</button><div class="grow" style="min-width:0"><div class="between"><span class="sd-no">${r.name}</span><span class="tag tag-amber">Refund</span></div><div class="sd-meta">${dateFmt(r.at)}, ${r.time} · ${esc(r.cashier)} · approved by ${esc(r.by)}</div></div></div>
     <div class="sd-body" data-scroll="sdet">
-      <div class="sd-links"><button class="sd-link" data-act="openOrig" data-name="${r.refundOf}" data-k="${r.refundOfK}">${icon('receipt', 'sm')}<span class="grow">Refund of <span class="mono">${r.refundOf}</span> Â· ${r.refundOfDate}</span>${icon('chevronRight', 'sm')}</button></div>
+      <div class="sd-links"><button class="sd-link" data-act="openOrig" data-name="${r.refundOf}" data-k="${r.refundOfK}">${icon('receipt', 'sm')}<span class="grow">Refund of <span class="mono">${r.refundOf}</span> · ${r.refundOfDate}</span>${icon('chevronRight', 'sm')}</button></div>
       ${custBlock(r.cust)}
-      <div class="sd-sec"><span class="eyebrow">Items Refunded</span>${r.lines.map(l => `<div class="sd-line"><span class="q">${l.qty}Ã—</span><span>${esc(l.name)}${l.sizeLabel ? ` Â· ${esc(l.sizeLabel)}` : ''}${l.addons.map(a => `<div class="ad">+ ${esc(a.name)}</div>`).join('')}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}</div>
-      <div class="sd-sec">${kv('Taxable Value', money2(r.taxable))}${kv('CGST + SGST', money2(r.tax))}${kv('Refund', `âˆ’${money(r.amount)}`, 'tot')}</div>
-      <div class="sd-sec"><span class="eyebrow">Refunded</span>${kv('To', r.to === 'cash' ? 'Cash from the drawer' : `${r.method} on the terminal`)}${r.ref ? kv('Terminal', `<span class="mono">${esc(r.ref)}</span>`) : ''}${kv('Reason', esc(r.reason) + (r.note ? ` Â· ${esc(r.note)}` : ''))}${r.pointsBack || r.pointsReturned ? kv('Loyalty', [r.pointsBack ? `âˆ’${ptsLabel(r.pointsBack)} taken back` : '', r.pointsReturned ? `+${ptsLabel(r.pointsReturned)} returned` : ''].filter(Boolean).join(' Â· ')) : ''}${kv('Stock', 'Items back in stock')}</div>
+      <div class="sd-sec"><span class="eyebrow">Items Refunded</span>${r.lines.map(l => `<div class="sd-line"><span class="q">${l.qty}×</span><span>${esc(l.name)}${l.sizeLabel ? ` · ${esc(l.sizeLabel)}` : ''}${l.addons.map(a => `<div class="ad">+ ${esc(a.name)}</div>`).join('')}</span><span class="a">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}</div>
+      <div class="sd-sec">${kv('Taxable Value', money2(r.taxable))}${kv('CGST + SGST', money2(r.tax))}${kv('Refund', `−${money(r.amount)}`, 'tot')}</div>
+      <div class="sd-sec"><span class="eyebrow">Refunded</span>${kv('To', r.to === 'cash' ? 'Cash from the drawer' : `${r.method} on the terminal`)}${r.ref ? kv('Terminal', `<span class="mono">${esc(r.ref)}</span>`) : ''}${kv('Reason', esc(r.reason) + (r.note ? ` · ${esc(r.note)}` : ''))}${r.pointsBack || r.pointsReturned ? kv('Loyalty', [r.pointsBack ? `−${ptsLabel(r.pointsBack)} taken back` : '', r.pointsReturned ? `+${ptsLabel(r.pointsReturned)} returned` : ''].filter(Boolean).join(' · ')) : ''}${kv('Stock', 'Items back in stock')}</div>
     </div>
     <div class="sd-acts" style="grid-template-columns:minmax(0,1fr)">
       <button class="sact" data-act="viewBill" data-name="${r.name}">${icon('eye', 'sm')}View Refund Bill</button>
@@ -2546,8 +2479,8 @@ function renderStock() {
     const d = s.done;
     return `<div class="page" data-scroll="page"><div class="stockp">
       <div class="card-xl" style="width:100%">
-        <div class="row" style="gap:14px;align-items:flex-start"><span class="sheet-art" style="--c:var(--green);color:var(--green-ink)">${icon('checkCircle', 'xl')}</span><div class="grow"><h2>Stock Count Submitted</h2><p class="muted" style="margin:4px 0 0">${timeFmt(d.at)} by ${esc(d.by)} Â· ${d.items} items counted Â· ${d.off.length ? `${d.off.length} difference${d.off.length === 1 ? '' : 's'} sent to ${esc(OUTLET.owner.name)} (Owner) for approval. Stock is adjusted when approved.` : 'everything matched the expected stock.'}</p></div></div>
-        ${d.off.length ? `<div class="stable" style="margin-top:16px"><div class="strow h rev"><span>Item</span><span class="r">Counted</span><span class="r">Expected</span><span>Difference</span></div>${d.off.map(r => `<div class="strow rev"><span class="nm"><b>${esc(r.x.name)}</b><span>${r.x.group} Â· ${r.x.unit}</span></span><span class="num r">${qtyFmt(r.n)}</span><span class="num muted r">${qtyFmt(r.x.expected)}</span><span>${stockTag(r.d)}</span></div>`).join('')}</div>` : ''}
+        <div class="row" style="gap:14px;align-items:flex-start"><span class="sheet-art" style="--c:var(--green);color:var(--green-ink)">${icon('checkCircle', 'xl')}</span><div class="grow"><h2>Stock Count Submitted</h2><p class="muted" style="margin:4px 0 0">${timeFmt(d.at)} by ${esc(d.by)} · ${d.items} items counted · ${d.off.length ? `${d.off.length} difference${d.off.length === 1 ? '' : 's'} sent to ${esc(OUTLET.owner.name)} (Owner) for approval. Stock is adjusted when approved.` : 'everything matched the expected stock.'}</p></div></div>
+        ${d.off.length ? `<div class="stable" style="margin-top:16px"><div class="strow h rev"><span>Item</span><span class="r">Counted</span><span class="r">Expected</span><span>Difference</span></div>${d.off.map(r => `<div class="strow rev"><span class="nm"><b>${esc(r.x.name)}</b><span>${r.x.group} · ${r.x.unit}</span></span><span class="num r">${qtyFmt(r.n)}</span><span class="num muted r">${qtyFmt(r.x.expected)}</span><span>${stockTag(r.d)}</span></div>`).join('')}</div>` : ''}
         ${d.remark ? `<p class="help" style="margin:12px 0 0">Remarks: ${esc(d.remark)}</p>` : ''}
       </div>
     </div></div>`;
@@ -2555,7 +2488,7 @@ function renderStock() {
   const list = rows.filter(r => s.grp === 'all' || (s.grp === 'diff' ? r.d !== 0 : r.x.group === s.grp));
   const groups = [...new Set(list.map(r => r.x.group))];
   const head = '<div class="strow h cnt"><span>Item</span><span class="r">Expected</span><span class="r">Counted</span><span>Difference</span></div>';
-  const body = groups.map(g => `<div class="sgrp">${g}</div>${list.filter(r => r.x.group === g).map(r => `<label class="strow cnt ${r.d ? 'off' : ''}"><span class="nm"><b>${esc(r.x.name)}</b><span>${r.x.unit} Â· ${esc(r.x.hint)}</span></span><span class="num muted r">${qtyFmt(r.x.expected)}</span><span class="sc-in"><input class="input num" id="sc-${r.x.id}" data-model="stock.counts.${r.x.id}" value="${esc(s.counts[r.x.id] ?? '')}" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="${esc(r.x.name)}, counted, ${r.x.unit}"></span><span>${r.n === null ? '<span class="tag tag-grey">No Count</span>' : stockTag(r.d)}</span></label>`).join('')}`).join('') || '<div class="sempty">Every item matches the expected stock.</div>';
+  const body = groups.map(g => `<div class="sgrp">${g}</div>${list.filter(r => r.x.group === g).map(r => `<label class="strow cnt ${r.d ? 'off' : ''}"><span class="nm"><b>${esc(r.x.name)}</b><span>${r.x.unit} · ${esc(r.x.hint)}</span></span><span class="num muted r">${qtyFmt(r.x.expected)}</span><span class="sc-in"><input class="input num" id="sc-${r.x.id}" data-model="stock.counts.${r.x.id}" value="${esc(s.counts[r.x.id] ?? '')}" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="${esc(r.x.name)}, counted, ${r.x.unit}"></span><span>${r.n === null ? '<span class="tag tag-grey">No Count</span>' : stockTag(r.d)}</span></label>`).join('')}`).join('') || '<div class="sempty">Every item matches the expected stock.</div>';
   const canSubmit = !blank && state.online && !q;
   return `<div class="page" data-scroll="page"><div class="stockp">
     <div class="phead"><div class="grow"><h2>Stock Count</h2><p class="muted">The stock HQ expects is filled in for every item. Count what is in the outlet and change only the counts that differ.</p></div><span class="tag ${off.length ? 'tag-amber' : 'tag-green'}">${off.length ? `${off.length} Difference${off.length === 1 ? '' : 's'}` : 'Everything Matches'}</span></div>
@@ -2590,23 +2523,23 @@ function renderClose() {
     <div class="card-xl">
       <h2>Close ${OUTLET.counter}</h2>
       <p class="muted" style="margin:6px 0 20px">Count the cash in the drawer and enter the total. The Z report goes to the owner when the counter closes.</p>
-      <div class="field float-amount"><label for="counted">Closing Cash (Cash In Drawer)</label><div class="input-prefix"><span>â‚¹</span><input class="input num" id="counted" data-model="close.counted" value="${esc(c.counted)}" inputmode="numeric" placeholder="0" autocomplete="off"></div></div>
+      <div class="field float-amount"><label for="counted">Closing Cash (Cash In Drawer)</label><div class="input-prefix"><span>₹</span><input class="input num" id="counted" data-model="close.counted" value="${esc(c.counted)}" inputmode="numeric" placeholder="0" autocomplete="off"></div></div>
       <div class="cdiff"><span>Expected <b>${money(d.expected)}</b></span>${entered ? diffTag(diff) : ''}</div>
-      <div class="field" style="margin-top:12px"><label for="cremark">Remarks ${needRemark ? '<span class="tag tag-amber">Required</span>' : '<span class="faint" style="font-weight:500">(Optional)</span>'}</label><input class="input ${remarkMissing ? 'need-in' : ''}" id="cremark" data-model="close.remark" value="${esc(c.remark)}" placeholder="${needRemark ? 'Why is the cash short or over?' : 'e.g. â‚¹500 in coins'}" autocomplete="off"></div>
+      <div class="field" style="margin-top:12px"><label for="cremark">Remarks ${needRemark ? '<span class="tag tag-amber">Required</span>' : '<span class="faint" style="font-weight:500">(Optional)</span>'}</label><input class="input ${remarkMissing ? 'need-in' : ''}" id="cremark" data-model="close.remark" value="${esc(c.remark)}" placeholder="${needRemark ? 'Why is the cash short or over?' : 'e.g. ₹500 in coins'}" autocomplete="off"></div>
       ${state.stock.done ? '' : `<div class="note note-grey" style="margin-top:12px">${icon('box', 'sm')}<span>Today's stock count is not done yet. <button class="lnk" data-act="tab" data-tab="stock">Count Stock</button></span></div>`}
       ${blocks.map(b => `<div class="note note-warn" style="margin-top:12px">${icon(b.ic, 'sm')}<span>${b.text}${b.label ? ` <button class="lnk" data-act="${b.act}" ${b.tab ? `data-tab="${b.tab}"` : ''}>${b.label}</button>` : ''}</span></div>`).join('')}
       <button class="btn btn-primary btn-lg btn-block" style="margin-top:20px" data-act="closeGo" ${ready ? '' : 'disabled'}>Close Counter With ${money(counted)}</button>
-      <p class="help" style="text-align:center;margin:12px 0 0"><span data-clock="long"></span> Â· will be closed by ${esc(state.cashier.name)}</p>
+      <p class="help" style="text-align:center;margin:12px 0 0"><span data-clock="long"></span> · will be closed by ${esc(state.cashier.name)}</p>
     </div>
     <div class="side-wrap">
       <div class="side-card">
-        <div class="eyebrow">This Session Â· Opened ${s.openedAt}</div>
+        <div class="eyebrow">This Session · Opened ${s.openedAt}</div>
         <div class="kv" style="margin-top:8px"><span>Session</span><span class="mono" style="font-size:12.5px">${s.name}</span></div>
         <div class="kv"><span>Opened By</span><span>${esc(s.openedBy)}</span></div>
         <div class="kv"><span>Stock Count</span><span>${state.stock.done ? `Done at ${timeFmt(state.stock.done.at)}` : '<span class="tag tag-grey">Not Done</span>'}</span></div>
         <div class="kv" style="border-top:1px dashed var(--line-strong);margin-top:6px;padding-top:9px"><span>Opening Float</span><span>${money(d.float)}</span></div>
         <div class="kv"><span>+ Cash Sales</span><span>${money(d.cashIn)}</span></div>
-        <div class="kv"><span>âˆ’ Cash Refunds And Voids</span><span>${money(d.cashOut)}</span></div>
+        <div class="kv"><span>− Cash Refunds And Voids</span><span>${money(d.cashOut)}</span></div>
         <div class="kv"><span style="color:var(--ink);font-weight:650">Expected Cash</span><span>${money(d.expected)}</span></div>
         <div class="kv" style="border-top:1px dashed var(--line-strong);margin-top:6px;padding-top:9px"><span>Z Report</span><span>To ${esc(owner.name)} (Owner)</span></div>
         <p class="help" style="margin:6px 0 0">The Z report goes on WhatsApp to the owner's registered number, ${maskPhone(owner.phone)}. It is not shown at the counter.</p>
@@ -2642,11 +2575,11 @@ function renderPreparing() {
   const p = state.preparing;
   const row = (look, title, value, mono = false) => `<div class="prep-row"><span class="prep-ic ${look}">${icon(look === 'busy' ? 'refresh' : look === 'fail' ? 'warn' : 'check', look === 'busy' ? 'spin' : '')}</span><span class="stack grow" style="min-width:0;gap:1px"><b>${title}</b><span class="v ${mono ? 'mono' : ''}">${value}</span></span></div>`;
   const menuLook = p.menu === 'done' ? '' : p.menu === 'busy' ? 'busy' : 'fail';
-  const menuValue = p.menu === 'done' ? `${TILES.length} items` : p.menu === 'busy' ? 'Downloadingâ€¦' : 'Not downloaded';
+  const menuValue = p.menu === 'done' ? `${TILES.length} items` : p.menu === 'busy' ? 'Downloading…' : 'Not downloaded';
   return `<div class="lock-inner" style="max-width:420px">
     <div><h1>Getting This Counter Ready</h1><p class="muted" style="margin:6px 0 0">Downloading what the counter needs. Cashiers can sign in once every item is ticked.</p></div>
     <div class="prep" role="status" aria-live="polite">
-      ${row('', 'Counter Linked', `${esc(p.outlet)} Â· ${OUTLET.counter}`)}
+      ${row('', 'Counter Linked', `${esc(p.outlet)} · ${OUTLET.counter}`)}
       ${row('', 'Cashiers And PINs', `${STAFF.length} logins`)}
       ${row('', 'Bill Numbers', `Next ${billName(state.nextBill)}`, true)}
       ${row(menuLook, 'Menu And Prices', menuValue)}
@@ -2687,7 +2620,7 @@ function prepDownload() {
       const outlet = state.preparing.outlet;
       state.preparing = null;
       linkDevice(outlet);
-      toast(`This device is now ${outlet} Â· ${OUTLET.counter}`, 'monitor');
+      toast(`This device is now ${outlet} · ${OUTLET.counter}`, 'monitor');
       render();
     }, 700);
   }, 1600);
@@ -2707,30 +2640,30 @@ function renderSignin() {
       ${state.linkedTo ? `<div class="note note-green">${icon('checkCircle', 'sm')}<span>This device is now the counter of ${esc(state.linkedTo)}. Tap your name to start.</span></div>` : ''}
       ${locker ? `<div><h1 style="display:flex;align-items:center;gap:8px">${icon('lock')}Counter Locked</h1><p class="muted" style="margin:6px 0 0">Locked by ${esc(locker.name)}${state.lockedOnReload ? ' after the page was reloaded' : ''}. Only they, an owner or an Outlet Manager can unlock it with their PIN.</p></div>` : `<div><h1>Who's at the counter?</h1><p class="muted" style="margin:6px 0 0">Tap your name, then enter your 6-digit PIN.</p></div>`}
       <div class="people">${unlockable.map(x => `<button class="person" data-act="who" data-id="${x.id}"><span class="avatar lg" style="background:${x.color}">${initials(x.name)}</span><b>${esc(x.name)}</b><span class="role">${x.role}</span></button>`).join('')}</div>
-      ${locker ? '' : '<p class="help" style="margin:0">Not listed? Your owner or Outlet Manager adds you on the franchise panel under Administration â†’ Users.</p>'}
+      ${locker ? '' : '<p class="help" style="margin:0">Not listed? Your owner or Outlet Manager adds you on the franchise panel under Administration → Users.</p>'}
     </div>`;
   } else {
     main = `<div class="lock-inner" style="max-width:380px">
       <div class="pin-head"><span class="avatar lg" style="background:${p.color}">${initials(p.name)}</span><span class="stack"><b style="font-size:18px">${esc(p.name)}</b><span class="help">${p.role}</span></span><span class="grow"></span><button class="btn btn-ghost btn-sm" data-act="who" data-id="">Not you?</button></div>
       <div class="stack" style="gap:6px;align-items:center"><div class="pin-dots ${state.pinError ? 'shake' : ''}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<span class="pin-dot ${i < state.pin.length ? 'on' : ''}"></span>`).join('')}</div><div class="pin-err">${esc(state.pinError)}</div></div>
       ${renderPinPad('pin', state.pin.length === PIN_LENGTH)}
-      <p class="help" style="text-align:center;margin:0">Demo PIN <b class="mono">${DEMO_PIN}</b> Â· PINs are checked on this device, so sign-in works offline.</p>
+      <p class="help" style="text-align:center;margin:0">Demo PIN <b class="mono">${DEMO_PIN}</b> · PINs are checked on this device, so sign-in works offline.</p>
     </div>`;
   }
-  const where = state.firstDevice ? '' : `<div style="font-size:15px;font-weight:600;opacity:.85">${OUTLET.name} Â· ${OUTLET.counter}</div>`;
+  const where = state.firstDevice ? '' : `<div style="font-size:15px;font-weight:600;opacity:.85">${OUTLET.name} · ${OUTLET.counter}</div>`;
   const pills = state.firstDevice
     ? `<span class="glass">${state.online ? `${icon('wifi', 'sm')}Online` : `${icon('offline', 'sm')}Offline`}</span>`
-    : `<span class="glass">${state.online ? `${icon('wifi', 'sm')}Online` : `${icon('offline', 'sm')}Offline Â· Sign-In Works`}</span><span class="glass">${state.session ? `${icon('clock', 'sm')}Counter Open Â· ${state.session.openedAt}` : `${icon('lock', 'sm')}Counter Closed`}</span>`;
+    : `<span class="glass">${state.online ? `${icon('wifi', 'sm')}Online` : `${icon('offline', 'sm')}Offline · Sign-In Works`}</span><span class="glass">${state.session ? `${icon('clock', 'sm')}Counter Open · ${state.session.openedAt}` : `${icon('lock', 'sm')}Counter Closed`}</span>`;
   return `<div class="lock">
     <section class="lock-brand">
-      <div><div class="wordmark">Giani's</div><div style="font-size:13px;opacity:.8;margin-top:2px">Point Of Sale</div></div>
+      <div><img class="wordmark" src="../../apps/web/public/giani.png" alt="Giani"><div style="font-size:13px;opacity:.8;margin-top:2px">Point Of Sale</div></div>
       <div>
         ${where}
         <div class="big-clock" data-clock="time"></div>
         <div style="font-size:18px;opacity:.85;margin-top:8px" data-clock="long"></div>
         <div class="row" style="margin-top:22px;gap:8px;flex-wrap:wrap">${pills}</div>
       </div>
-      <div style="font-size:12.5px;opacity:.7">${state.firstDevice ? 'New device Â· not linked to a counter yet' : `${OUTLET.device} Â· ${OUTLET.name} ${OUTLET.counter}`}</div>
+      <div style="font-size:12.5px;opacity:.7">${state.firstDevice ? 'New device · not linked to a counter yet' : `${OUTLET.device} · ${OUTLET.name} ${OUTLET.counter}`}</div>
     </section>
     <section class="lock-main">${main}</section>
   </div>`;
@@ -2783,19 +2716,19 @@ function modalAddons() {
   return `<div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
       <div class="sheet-art" style="--c:${item.c}">${art(item.art, item.c, item.s)}</div>
-      <div class="grow"><h3>${esc(item.name)}${sel.size.label ? ` Â· ${esc(sel.size.label)}` : ''}</h3><p>${priceTag(sel.unit)} Â· <span class="code">${esc(sel.size.code)}</span></p></div>
+      <div class="grow"><h3>${esc(item.name)}${sel.size.label ? ` · ${esc(sel.size.label)}` : ''}</h3><p>${priceTag(sel.unit)} · <span class="code">${esc(sel.size.code)}</span></p></div>
       <button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button>
     </div>
     <div data-scroll="modal" class="sheet-body">
       ${item.groups.map(g => {
         const picked = m.picks[g.id] || [];
-        return `<div class="gtitle ${m.nudge === g.id ? 'attention' : ''}">${esc(g.name)} ${g.min > 0 ? '<span class="tag tag-brand">Required</span>' : '<span class="tag tag-grey">Optional</span>'}<span class="help">${g.max === 1 ? 'Choose 1' : `Up to ${g.max}`}${picked.length && g.max > 1 ? ` Â· ${picked.length} chosen` : ''}</span></div>
+        return `<div class="gtitle ${m.nudge === g.id ? 'attention' : ''}">${esc(g.name)} ${g.min > 0 ? '<span class="tag tag-brand">Required</span>' : '<span class="tag tag-grey">Optional</span>'}<span class="help">${g.max === 1 ? 'Choose 1' : `Up to ${g.max}`}${picked.length && g.max > 1 ? ` · ${picked.length} chosen` : ''}</span></div>
         <div class="opts">${g.options.map(o => `<button class="opt ${picked.includes(o.id) ? 'sel' : ''}" data-act="pickOpt" data-g="${g.id}" data-o="${o.id}">${picked.includes(o.id) ? `<span class="tick">${icon('check')}</span>` : ''}<b>${esc(o.name)}</b><span class="p">${o.price ? '+ ' + money(o.price) : 'Free'}</span></button>`).join('')}</div>`;
       }).join('')}
     </div>
     <div class="sheet-foot">
       <span class="stepper"><button data-act="mqty" data-d="-1" aria-label="Less">${icon('minus', 'sm')}</button><span>${m.qty}</span><button data-act="mqty" data-d="1" aria-label="More">${icon('plus', 'sm')}</button></span>
-      <button class="btn btn-primary btn-lg grow" data-act="confirmAddons" style="${sel.missing ? 'opacity:.55' : ''}">${sel.missing ? `Choose ${esc(sel.missing.name)}` : `${m.editLineId ? 'Update' : 'Add'} Â· ${money(sel.total)}`}</button>
+      <button class="btn btn-primary btn-lg grow" data-act="confirmAddons" style="${sel.missing ? 'opacity:.55' : ''}">${sel.missing ? `Choose ${esc(sel.missing.name)}` : `${m.editLineId ? 'Update' : 'Add'} · ${money(sel.total)}`}</button>
     </div>
   </div>`;
 }
@@ -2812,7 +2745,7 @@ function modalCustomer() {
   const cap = found ? pointsCap(m.phone) : null;
   let middle;
   if (found) {
-    middle = `<div class="found"><span class="avatar">${custAvatar(found)}</span><span class="stack grow" style="min-width:0"><b style="font-size:16px${found.name ? '' : ';color:var(--ink-2)'}">${found.name ? esc(found.name) : 'No name given'}</b><span class="help">Since ${found.since}${found.name ? '' : ' Â· add the name above'}${found.points || found.spent ? ` Â· <button class="lnk" data-act="ledger">Points History</button>` : ''}</span></span><span class="stack" style="align-items:flex-end"><span class="k">Points</span><span class="big">${inr0.format(found.points)}</span></span><span class="stack" style="align-items:flex-end;margin-left:10px"><span class="k">Spent</span><span class="big" style="font-size:16px;color:var(--ink-2)">${money(found.spent)}</span></span></div>
+    middle = `<div class="found"><span class="avatar">${custAvatar(found)}</span><span class="stack grow" style="min-width:0"><b style="font-size:16px${found.name ? '' : ';color:var(--ink-2)'}">${found.name ? esc(found.name) : 'No name given'}</b><span class="help">Since ${found.since}${found.name ? '' : ' · add the name above'}${found.points || found.spent ? ` · <button class="lnk" data-act="ledger">Points History</button>` : ''}</span></span><span class="stack" style="align-items:flex-end"><span class="k">Points</span><span class="big">${inr0.format(found.points)}</span></span><span class="stack" style="align-items:flex-end;margin-left:10px"><span class="k">Spent</span><span class="big" style="font-size:16px;color:var(--ink-2)">${money(found.spent)}</span></span></div>
       ${cap ? `<div class="note note-warn">${icon('warn', 'sm')}<span>Points limit reached: ${capText(cap)} on this number (limit ${cap.limit}, set by HQ). This bill earns no points; points can still be redeemed.</span></div>` : ''}
       ${redeemable > 0 ? `<div class="note note-green">${icon('sparkles', 'sm')}<span>${found.name ? esc(found.name.split(' ')[0]) : 'They'} can redeem up to ${inr0.format(redeemable)} points (${money(redeemable * LOYALTY.pointValue)}) on this bill${m.save ? ': <b>Use Points</b> to choose them first, or save without them.' : '. Choose them under Redeem, with a manager\'s PIN.'}</span></div>` : ''}`;
   } else if (isNew) {
@@ -2822,11 +2755,11 @@ function modalCustomer() {
   } else if (m.phone) {
     middle = `<div class="cempty">${icon('chat', 'sm')}<span>Enter all <b>10 digits</b> of the WhatsApp number.</span></div>`;
   } else {
-    middle = `<div class="cempty">${icon('chat', 'sm')}<span>Ask for the customer's <b>WhatsApp number</b>. Every bill needs it. It finds the customer or adds them, and they earn 1 point per â‚¹100 (1 point = â‚¹0.25 off a later bill). The name is optional.</span></div>`;
+    middle = `<div class="cempty">${icon('chat', 'sm')}<span>Ask for the customer's <b>WhatsApp number</b>. Every bill needs it. It finds the customer or adds them, and they earn 1 point per ₹100 (1 point = ₹0.25 off a later bill). The name is optional.</span></div>`;
   }
   const help = cap ? 'This bill earns no points: the limit is reached.' : t.earnable && online ? `This bill earns <b style="color:var(--brand-ink)">${t.earnable} point${t.earnable === 1 ? '' : 's'}</b>.` : '';
   const labels = { print: ['printer', 'Save & Print'], ebill: ['chat', 'Save & E-Bill'], save: ['check', 'Save'] };
-  const primary = m.save ? `${icon(labels[m.save][0], 'sm')}${labels[m.save][1]} Â· ${money(t.total)}` : `${icon('check', 'sm')}${isNew ? 'Add Customer To Bill' : 'Add To Bill'}`;
+  const primary = m.save ? `${icon(labels[m.save][0], 'sm')}${labels[m.save][1]} · ${money(t.total)}` : `${icon('check', 'sm')}${isNew ? 'Add Customer To Bill' : 'Add To Bill'}`;
   const usePoints = m.save && redeemable > 0 ? `<button class="btn btn-secondary btn-lg" data-act="attachCust" data-then="redeem">${icon('sparkles', 'sm')}Use Points</button>` : '';
   return `<div class="sheet md" role="dialog" aria-modal="true">
     <div class="sheet-head"><div class="sheet-art" style="--c:var(--brand);color:var(--brand-ink)">${icon('chat', 'xl')}</div><div class="grow"><h3>Customer Details</h3><p>Ask for their WhatsApp number: the E-Bill is sent there</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
@@ -2851,7 +2784,7 @@ function modalDiscount() {
     <div class="sheet-head"><div class="grow"><h3>Discounts</h3><p>Set by HQ. On ${money(t.subtotal)} of items before GST; charges are never discounted.</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body"><div class="dlist">
       <button class="dopt ${cur ? '' : 'sel'}" data-act="pickDisc" data-id=""><span class="dval">${icon('x', 'sm')}</span><span class="grow"><b>No Discount</b></span></button>
-      ${DISCOUNTS.map(d => `<button class="dopt ${cur === d.id ? 'sel' : ''}" data-act="pickDisc" data-id="${d.id}"><span class="dval">${discLabel(d)}</span><span class="grow" style="min-width:0"><b>${esc(d.name)}</b><span class="help">${d.pin ? `${icon('shield', 'xs')} Needs a manager's PIN` : 'Cashier can apply'}</span></span><span class="damt">âˆ’${money(amount(d))}</span></button>`).join('')}
+      ${DISCOUNTS.map(d => `<button class="dopt ${cur === d.id ? 'sel' : ''}" data-act="pickDisc" data-id="${d.id}"><span class="dval">${discLabel(d)}</span><span class="grow" style="min-width:0"><b>${esc(d.name)}</b><span class="help">${d.pin ? `${icon('shield', 'xs')} Needs a manager's PIN` : 'Cashier can apply'}</span></span><span class="damt">−${money(amount(d))}</span></button>`).join('')}
     </div></div>
   </div>`;
 }
@@ -2863,7 +2796,7 @@ function modalApproval() {
     <div class="sheet-head"><div class="sheet-art" style="--c:var(--brand);color:var(--brand-ink)">${icon('shield', 'xl')}</div><div class="grow"><h3>Manager Approval</h3><p>${esc(m.reason)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px">
       <div class="opts two">${APPROVERS.map(a => `<button class="opt ${m.approver === a.id ? 'sel' : ''}" data-act="approver" data-id="${a.id}" style="flex-direction:row;align-items:center;justify-content:flex-start;gap:10px">${m.approver === a.id ? `<span class="tick">${icon('check')}</span>` : ''}<span class="avatar" style="background:${a.color}">${initials(a.name)}</span><span class="stack"><b style="font-size:14px">${esc(a.name)}</b><span class="help">${a.role}</span></span></button>`).join('')}</div>
-      ${who ? `<div class="stack" style="gap:2px;align-items:center"><div class="pin-dots ${m.error ? 'shake' : ''}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<span class="pin-dot ${i < m.pin.length ? 'on' : ''}"></span>`).join('')}</div><div class="pin-err">${m.error || ''}</div></div>${renderPinPad('apin', m.pin.length === PIN_LENGTH)}<p class="help" style="text-align:center;margin:0">${esc(who.name.split(' ')[0])} enters their own PIN Â· demo <b class="mono">${DEMO_PIN}</b></p>` : '<p class="help" style="margin:0;text-align:center">Choose who is approving.</p>'}
+      ${who ? `<div class="stack" style="gap:2px;align-items:center"><div class="pin-dots ${m.error ? 'shake' : ''}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<span class="pin-dot ${i < m.pin.length ? 'on' : ''}"></span>`).join('')}</div><div class="pin-err">${m.error || ''}</div></div>${renderPinPad('apin', m.pin.length === PIN_LENGTH)}<p class="help" style="text-align:center;margin:0">${esc(who.name.split(' ')[0])} enters their own PIN · demo <b class="mono">${DEMO_PIN}</b></p>` : '<p class="help" style="margin:0;text-align:center">Choose who is approving.</p>'}
     </div>
   </div>`;
 }
@@ -2876,12 +2809,12 @@ function modalCustom() {
     <div data-scroll="modal" class="sheet-body stack" style="gap:14px">
       <div class="field"><label for="cuname">Name On The Bill</label><input class="input" id="cuname" data-model="modal.name" value="${esc(m.name)}" placeholder="e.g. Birthday candle"></div>
       <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end">
-        <div class="field"><label for="cuprice">Price ${GROUPS[state.group].incl ? '(GST Included)' : '(Before GST)'}</label><div class="input-prefix"><span>â‚¹</span><input class="input num" id="cuprice" data-model="modal.price" value="${esc(m.price)}" inputmode="decimal" placeholder="0"></div></div>
+        <div class="field"><label for="cuprice">Price ${GROUPS[state.group].incl ? '(GST Included)' : '(Before GST)'}</label><div class="input-prefix"><span>₹</span><input class="input num" id="cuprice" data-model="modal.price" value="${esc(m.price)}" inputmode="decimal" placeholder="0"></div></div>
         <span class="stepper"><button data-act="cqty" data-d="-1" aria-label="Less">${icon('minus', 'sm')}</button><span>${m.qty}</span><button data-act="cqty" data-d="1" aria-label="More">${icon('plus', 'sm')}</button></span>
       </div>
-      <div class="kv" style="padding:0"><span>Tax</span><span>GST 5% (incl.) Â· HSN 21050000</span></div>
+      <div class="kv" style="padding:0"><span>Tax</span><span>GST 5% (incl.) · HSN 21050000</span></div>
     </div>
-    <div class="sheet-foot"><span class="grow"></span><button class="btn btn-primary btn-lg" data-act="addCustom" ${ok ? '' : 'disabled'}>Add${ok ? ' Â· ' + money(Number(m.price) * m.qty) : ''}</button></div>
+    <div class="sheet-foot"><span class="grow"></span><button class="btn btn-primary btn-lg" data-act="addCustom" ${ok ? '' : 'disabled'}>Add${ok ? ' · ' + money(Number(m.price) * m.qty) : ''}</button></div>
   </div>`;
 }
 
@@ -2906,16 +2839,16 @@ function modalOtp() {
   const who = m.approver ? APPROVERS.find(a => a.id === m.approver) : null;
   const t = calc({ ...o, redeem: m.points });
   return `<div class="sheet sm" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="grow"><h3>Redeem ${inr0.format(m.points)} Points</h3><p>${esc(custLabel(c, o.cust.phone))} Â· balance ${inr0.format(c.points)} pts</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="grow"><h3>Redeem ${inr0.format(m.points)} Points</h3><p>${esc(custLabel(c, o.cust.phone))} · balance ${inr0.format(c.points)} pts</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px">
       <div class="part-box">
         <div class="kv"><span>Bill After Discount</span><span>${money(t.afterDiscount)}</span></div>
-        <div class="kv"><span>Redeem ${inr0.format(m.points)} Pts</span><span style="color:var(--green-ink)">âˆ’${money(t.redemption)}</span></div>
+        <div class="kv"><span>Redeem ${inr0.format(m.points)} Pts</span><span style="color:var(--green-ink)">−${money(t.redemption)}</span></div>
         <div class="kv" style="border-top:1px dashed var(--line-strong);padding-top:6px;margin-top:2px"><span style="color:var(--ink);font-weight:650">New Total</span><span style="font-size:17px">${money(t.total)}</span></div>
       </div>
       <p class="help" style="margin:0">Points apply only after an owner or Outlet Manager approves them with their PIN. The SMS OTP to the customer comes later (3.1.4).</p>
       <div class="opts two">${APPROVERS.map(a => `<button class="opt ${m.approver === a.id ? 'sel' : ''}" data-act="approver" data-id="${a.id}" style="flex-direction:row;align-items:center;justify-content:flex-start;gap:10px">${m.approver === a.id ? `<span class="tick">${icon('check')}</span>` : ''}<span class="avatar" style="background:${a.color}">${initials(a.name)}</span><span class="stack"><b style="font-size:14px">${esc(a.name)}</b><span class="help">${a.role}</span></span></button>`).join('')}</div>
-      ${who ? `<div class="stack" style="gap:2px;align-items:center"><div class="pin-dots ${m.error ? 'shake' : ''}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<span class="pin-dot ${i < m.pin.length ? 'on' : ''}"></span>`).join('')}</div><div class="pin-err">${m.error || ''}</div></div>${renderPinPad('rpin', m.pin.length === PIN_LENGTH)}<p class="help" style="text-align:center;margin:0">${esc(who.name.split(' ')[0])} enters their own PIN Â· demo <b class="mono">${DEMO_PIN}</b></p>` : '<p class="help" style="margin:0;text-align:center">Choose who is approving.</p>'}
+      ${who ? `<div class="stack" style="gap:2px;align-items:center"><div class="pin-dots ${m.error ? 'shake' : ''}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<span class="pin-dot ${i < m.pin.length ? 'on' : ''}"></span>`).join('')}</div><div class="pin-err">${m.error || ''}</div></div>${renderPinPad('rpin', m.pin.length === PIN_LENGTH)}<p class="help" style="text-align:center;margin:0">${esc(who.name.split(' ')[0])} enters their own PIN · demo <b class="mono">${DEMO_PIN}</b></p>` : '<p class="help" style="margin:0;text-align:center">Choose who is approving.</p>'}
     </div>
   </div>`;
 }
@@ -2929,17 +2862,17 @@ function modalTerminal() {
     return `<div class="sheet sm" role="dialog" aria-modal="true">
       <div class="sheet-head"><div class="grow"><h3>${label} ${back ? 'Refund ' : ''}Reference</h3><p>Type the reference the HDFC terminal printed. Used until the terminal is connected (3.1.2).</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
       <div data-scroll="modal" class="sheet-body stack" style="gap:12px"><div class="field"><label for="tref">${m.method === 'card' ? 'Approval Code Or RRN' : 'UPI Reference (UTR)'}</label><input class="input" id="tref" data-model="modal.ref" value="${esc(m.ref)}" inputmode="numeric" placeholder="${m.method === 'card' ? 'e.g. 482911' : 'e.g. 430217895512'}"></div></div>
-      <div class="sheet-foot"><button class="btn btn-ghost" data-act="termManual" data-v="0">${icon('arrowLeft', 'sm')}Use The Terminal</button><span class="grow"></span><button class="btn btn-primary btn-lg" data-act="termConfirm" ${m.ref.length >= 4 ? '' : 'disabled'}>${back ? 'Refund' : 'Save'} Â· ${money(amount)}</button></div>
+      <div class="sheet-foot"><button class="btn btn-ghost" data-act="termManual" data-v="0">${icon('arrowLeft', 'sm')}Use The Terminal</button><span class="grow"></span><button class="btn btn-primary btn-lg" data-act="termConfirm" ${m.ref.length >= 4 ? '' : 'disabled'}>${back ? 'Refund' : 'Save'} · ${money(amount)}</button></div>
     </div>`;
   }
   const ok = m.stage === 'approved';
-  const head = back ? (ok ? `${label} Refunded` : 'Waiting For The Terminalâ€¦') : ok ? `${label} Approved` : 'Waiting For The Customerâ€¦';
+  const head = back ? (ok ? `${label} Refunded` : 'Waiting For The Terminal…') : ok ? `${label} Approved` : 'Waiting For The Customer…';
   const text = back
-    ? (ok ? `${money(amount)} back to the customer. Saving the ${m.op === 'void' ? 'void' : 'refund'}â€¦` : m.method === 'card' ? 'Ask the customer to tap or insert the card they paid with.' : 'The terminal sends the amount back to the UPI account that paid.')
-    : ok ? (m.method === 'card' ? 'Visa â€¢â€¢4821 Â· RRN 430212775190. Saving the billâ€¦' : 'UTR 430217895512. Saving the billâ€¦') : (m.method === 'card' ? 'Ask the customer to tap, insert or swipe the card.' : 'The terminal shows a QR. Ask the customer to scan it with any UPI app.');
+    ? (ok ? `${money(amount)} back to the customer. Saving the ${m.op === 'void' ? 'void' : 'refund'}…` : m.method === 'card' ? 'Ask the customer to tap or insert the card they paid with.' : 'The terminal sends the amount back to the UPI account that paid.')
+    : ok ? (m.method === 'card' ? 'Visa ••4821 · RRN 430212775190. Saving the bill…' : 'UTR 430217895512. Saving the bill…') : (m.method === 'card' ? 'Ask the customer to tap, insert or swipe the card.' : 'The terminal shows a QR. Ask the customer to scan it with any UPI app.');
   return `<div class="sheet" role="dialog" aria-modal="true">
     <div data-scroll="modal" class="sheet-body tbody" style="padding:24px;display:flex;gap:24px;align-items:center">
-      <div class="hdfc"><span class="lbl">HDFC TERMINAL</span><div class="scr"><b>${back ? 'âˆ’' : ''}${money(amount)}</b><span>${label}${back ? ' Refund' : ''}</span></div><span class="led ${ok ? 'ok' : 'wait'}"></span></div>
+      <div class="hdfc"><span class="lbl">HDFC TERMINAL</span><div class="scr"><b>${back ? '−' : ''}${money(amount)}</b><span>${label}${back ? ' Refund' : ''}</span></div><span class="led ${ok ? 'ok' : 'wait'}"></span></div>
       <div class="stack" style="gap:10px;flex:1;min-width:0">
         <span class="eyebrow">${label} ${back ? 'Refund ' : ''}On The HDFC Terminal</span>
         <h3 style="margin:0;font-size:22px;font-weight:760;letter-spacing:-.02em">${head}</h3>
@@ -2964,15 +2897,15 @@ function modalPart() {
         <span class="eyebrow">Grand Total</span>
         <div class="bigamt">${money(t.total)}</div>
         <span class="help mono" style="margin-bottom:8px">${billName(state.nextBill)}</span>
-        ${o.lines.filter(l => l.kind !== 'charge').map(l => `<div class="sline"><span>${l.qty} Ã— ${esc(l.name)}${l.sizeLabel ? ` Â· ${esc(l.sizeLabel)}` : ''}</span><span class="num">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}
+        ${o.lines.filter(l => l.kind !== 'charge').map(l => `<div class="sline"><span>${l.qty} × ${esc(l.name)}${l.sizeLabel ? ` · ${esc(l.sizeLabel)}` : ''}</span><span class="num">${money(lineUnit(l) * l.qty)}</span></div>`).join('')}
         <div class="stack" style="gap:2px;margin-top:8px;font-size:13px">
           <div class="kv"><span>Sub Total</span><span>${money(t.subtotal)}</span></div>
-          ${t.discount ? `<div class="kv"><span>Discount</span><span>âˆ’${money(t.discount)}</span></div>` : ''}
-          ${t.redemption ? `<div class="kv"><span>Loyalty ${t.points} Pts</span><span>âˆ’${money(t.redemption)}</span></div>` : ''}
+          ${t.discount ? `<div class="kv"><span>Discount</span><span>−${money(t.discount)}</span></div>` : ''}
+          ${t.redemption ? `<div class="kv"><span>Loyalty ${t.points} Pts</span><span>−${money(t.redemption)}</span></div>` : ''}
           ${t.chargeTotal ? `<div class="kv"><span>Charges</span><span>+${money(t.chargeTotal)}</span></div>` : ''}
           <div class="kv"><span>CGST + SGST</span><span>+${money(t.tax)}</span></div>
         </div>
-        ${c ? `<div class="note note-green" style="margin-top:auto">${icon('user', 'sm')}<span>${esc(custLabel(c, state.order.cust.phone))} Â· earns ${t.earn} pts</span></div>` : ''}
+        ${c ? `<div class="note note-green" style="margin-top:auto">${icon('user', 'sm')}<span>${esc(custLabel(c, state.order.cust.phone))} · earns ${t.earn} pts</span></div>` : ''}
       </div>
       <div class="split-main">
         <div class="between"><h3 style="margin:0;font-size:20px;font-weight:740;letter-spacing:-.015em">Part Payment</h3><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
@@ -2988,8 +2921,8 @@ function modalPart() {
             ${m.manual ? `<div class="chips">${[['upi', 'UPI'], ['card', 'Card']].map(([k, l]) => `<button class="ch ${m.rm === k ? 'on' : ''}" data-act="partRest" data-v="${k}">${l}</button>`).join('')}</div>
             <input class="input" id="pref" data-model="modal.ref" value="${esc(m.ref)}" inputmode="numeric" style="max-width:260px;text-align:center" aria-label="${m.rm === 'card' ? 'Approval Code Or RRN' : 'UPI Reference (UTR)'}" placeholder="${m.rm === 'card' ? 'e.g. 482911' : 'e.g. 430217895512'}">
             <p class="help" style="text-align:center;margin:0;max-width:260px">Take the cash, then the rest on the HDFC terminal by card or its UPI QR, and type the reference it printed.</p>
-            <button class="btn btn-ghost btn-sm" data-act="partManual" data-v="0">${icon('arrowLeft', 'sm')}Use The Terminal</button>` : `<p class="help" style="text-align:center;margin:0;max-width:260px">${m.stage === 'approved' ? 'Rest received on the terminal.' : m.stage === 'waiting' ? 'Waiting for the customer to pay on the terminalâ€¦' : 'Take the cash, then send the rest to the terminal. The customer pays by card or the terminal\'s UPI QR.'}</p>
-            ${m.stage === 'approved' ? `<span class="pill pill-green">${icon('checkCircle', 'sm')}${money(rest)} Approved</span>` : `<button class="btn btn-dark btn-lg btn-block" data-act="partSend" ${m.stage === 'idle' ? 'data-primary' : ''} ${cash > 0 && rest > 0 && m.stage === 'idle' ? '' : 'disabled'}>${m.stage === 'waiting' ? `${icon('refresh', 'sm spin')}Waitingâ€¦` : `Send ${money(rest)} To Terminal`}</button>`}
+            <button class="btn btn-ghost btn-sm" data-act="partManual" data-v="0">${icon('arrowLeft', 'sm')}Use The Terminal</button>` : `<p class="help" style="text-align:center;margin:0;max-width:260px">${m.stage === 'approved' ? 'Rest received on the terminal.' : m.stage === 'waiting' ? 'Waiting for the customer to pay on the terminal…' : 'Take the cash, then send the rest to the terminal. The customer pays by card or the terminal\'s UPI QR.'}</p>
+            ${m.stage === 'approved' ? `<span class="pill pill-green">${icon('checkCircle', 'sm')}${money(rest)} Approved</span>` : `<button class="btn btn-dark btn-lg btn-block" data-act="partSend" ${m.stage === 'idle' ? 'data-primary' : ''} ${cash > 0 && rest > 0 && m.stage === 'idle' ? '' : 'disabled'}>${m.stage === 'waiting' ? `${icon('refresh', 'sm spin')}Waiting…` : `Send ${money(rest)} To Terminal`}</button>`}
             ${m.stage === 'idle' ? '<button class="btn btn-ghost btn-sm" data-act="partManual" data-v="1">Enter Reference By Hand</button>' : ''}`}
           </div>
         </div>
@@ -2997,7 +2930,7 @@ function modalPart() {
           <span class="eyebrow">Bill</span>
           ${[['print', 'Print'], ['ebill', 'E-Bill'], ['both', 'Print + E-Bill']].map(([k, l]) => `<button class="ch ${m.receipt === k ? 'on' : ''}" data-act="partReceipt" data-v="${k}" ${k !== 'print' && !state.online ? 'disabled' : ''}>${l}</button>`).join('')}
           <span class="grow"></span>
-          <button class="btn btn-primary btn-lg" data-act="partComplete" ${m.stage === 'approved' || manualOk ? 'data-primary' : 'disabled'}>Complete Â· ${money(t.total)}</button>
+          <button class="btn btn-primary btn-lg" data-act="partComplete" ${m.stage === 'approved' || manualOk ? 'data-primary' : 'disabled'}>Complete · ${money(t.total)}</button>
         </div>
       </div>
     </div>
@@ -3005,8 +2938,8 @@ function modalPart() {
 }
 
 function waMessage(lines, total, name, extra) {
-  const items = lines.filter(l => l.kind !== 'charge').map(l => `â€¢ ${l.qty}Ã— ${l.name}${l.sizeLabel ? ' ' + l.sizeLabel : ''} â€” ${money(lineUnit(l) * l.qty)}`).join('\n');
-  return `Hi! Thank you for visiting Giani's ${OUTLET.name} ðŸ¨
+  const items = lines.filter(l => l.kind !== 'charge').map(l => `• ${l.qty}× ${l.name}${l.sizeLabel ? ' ' + l.sizeLabel : ''} — ${money(lineUnit(l) * l.qty)}`).join('\n');
+  return `Hi! Thank you for visiting Giani's ${OUTLET.name} 🍨
 Bill ${name}
 
 ${esc(items)}
@@ -3026,7 +2959,7 @@ function modalEbill() {
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px">
       <div class="field"><label for="waphone">Customer's WhatsApp Number</label><label class="mob" style="height:48px">${icon('chat', 'sm')}<span class="cc">+91</span><input id="waphone" data-model="modal.phone" value="${fmtPhone(m.phone)}" inputmode="tel" placeholder="WhatsApp number"></label></div>
       <div class="wa"><div class="wa-bubble">${waMessage(lines, total, name, '')}
-<div class="wa-doc">${icon('doc')}<span class="stack"><b>${name}.pdf</b><span style="opacity:.7">Tax invoice Â· 1 page</span></span></div><div class="wa-time">${timeFmt(new Date())}</div></div></div>
+<div class="wa-doc">${icon('doc')}<span class="stack"><b>${name}.pdf</b><span style="opacity:.7">Tax invoice · 1 page</span></span></div><div class="wa-time">${timeFmt(new Date())}</div></div></div>
     </div>
     <div class="sheet-foot"><span class="help grow">From Giani's WhatsApp Business number.</span><button class="btn btn-primary btn-lg" data-act="ebillGo" ${ok ? '' : 'disabled'}>${icon('chat', 'sm')}${rc ? 'Send' : 'Save & Send'}</button></div>
   </div>`;
@@ -3071,10 +3004,10 @@ function modalCompare() {
   const inc = previewReceipt(state.order, 'standard');
   const exc = previewReceipt(state.order, 'mall');
   return `<div class="sheet xl" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="grow"><h3>Tax Inclusive (b) Â· Tax Exclusive (f)</h3><p>The same bill under both settings. HQ sets it on the outlet's group (Outlet Groups â†’ GST on prices); the cashier never chooses it.</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="grow"><h3>Tax Inclusive (b) · Tax Exclusive (f)</h3><p>The same bill under both settings. HQ sets it on the outlet's group (Outlet Groups → GST on prices); the cashier never chooses it.</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body"><div class="cmp">
-      <div><div class="cmp-h"><b><span class="tag tag-green">(b)</span>Tax Inclusive Â· Street Outlets</b><span class="help">The menu price includes GST (Vanilla Scoop â‚¹70). The bill prints each price before GST and adds CGST and SGST back, so the total is the menu price.</span></div><div class="paper-wrap">${renderPaper(inc)}</div></div>
-      <div><div class="cmp-h"><b><span class="tag tag-blue">(f)</span>Tax Exclusive Â· Mall Outlets</b><span class="help">The price is before GST (Vanilla Scoop â‚¹67 + GST, the mall's own price list). The bill prints that price and adds CGST and SGST on top.</span></div><div class="paper-wrap">${renderPaper(exc)}</div></div>
+      <div><div class="cmp-h"><b><span class="tag tag-green">(b)</span>Tax Inclusive · Street Outlets</b><span class="help">The menu price includes GST (Vanilla Scoop ₹70). The bill prints each price before GST and adds CGST and SGST back, so the total is the menu price.</span></div><div class="paper-wrap">${renderPaper(inc)}</div></div>
+      <div><div class="cmp-h"><b><span class="tag tag-blue">(f)</span>Tax Exclusive · Mall Outlets</b><span class="help">The price is before GST (Vanilla Scoop ₹67 + GST, the mall's own price list). The bill prints that price and adds CGST and SGST on top.</span></div><div class="paper-wrap">${renderPaper(exc)}</div></div>
     </div></div>
   </div>`;
 }
@@ -3091,15 +3024,15 @@ function modalRefund() {
   const ok = q.items > 0 && m.reason && (m.reason !== 'Other' || m.note.trim());
   const who = r.cust ? (r.cust.name || (CUSTOMERS[r.cust.phone] && CUSTOMERS[r.cust.phone].name) || `+91 ${fmtPhone(r.cust.phone)}`) : '';
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="sheet-art" style="--c:var(--amber);color:var(--amber-ink)">${icon('undo', 'xl')}</div><div class="grow"><h3>Refund Items</h3><p>${r.name} Â· ${esc(r.method)} Â· ${dateFmt(r.at)}, ${r.time}${who ? ` Â· ${esc(who)}` : ''}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="sheet-art" style="--c:var(--amber);color:var(--amber-ink)">${icon('undo', 'xl')}</div><div class="grow"><h3>Refund Items</h3><p>${r.name} · ${esc(r.method)} · ${dateFmt(r.at)}, ${r.time}${who ? ` · ${esc(who)}` : ''}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:14px">
       <div class="rlist">
         <div class="rl-h"><span class="grow">Items On The Bill</span><button class="ch ${allOn ? 'on' : ''}" data-act="refundAll">Refund All</button></div>
-        <div class="rl-body ${m.reason === 'Other' ? 'tight' : ''}" data-scroll="rlist">${lines.map(l => { const n = m.qty[l.id] || 0; return `<div class="rline ${left(l) ? '' : 'done'}"><div class="info"><div class="nm">${esc(l.name)}${l.sizeLabel ? ` Â· ${esc(l.sizeLabel)}` : ''}</div><div class="mt">Sold ${l.qty} Â· ${money(lineUnit(l))} each${r.refunded[l.id] ? ` Â· ${r.refunded[l.id]} refunded before` : ''}${l.addons.length ? ` Â· + ${l.addons.map(a => esc(a.name)).join(', ')}` : ''}</div></div><span class="qstep"><button data-act="rqty" data-id="${l.id}" data-d="-1" aria-label="Less" ${n > 0 ? '' : 'disabled'}>${icon('minus', 'xs')}</button><span>${n}</span><button data-act="rqty" data-id="${l.id}" data-d="1" aria-label="More" ${n < left(l) ? '' : 'disabled'}>${icon('plus', 'xs')}</button></span></div>`; }).join('')}</div>
+        <div class="rl-body ${m.reason === 'Other' ? 'tight' : ''}" data-scroll="rlist">${lines.map(l => { const n = m.qty[l.id] || 0; return `<div class="rline ${left(l) ? '' : 'done'}"><div class="info"><div class="nm">${esc(l.name)}${l.sizeLabel ? ` · ${esc(l.sizeLabel)}` : ''}</div><div class="mt">Sold ${l.qty} · ${money(lineUnit(l))} each${r.refunded[l.id] ? ` · ${r.refunded[l.id]} refunded before` : ''}${l.addons.length ? ` · + ${l.addons.map(a => esc(a.name)).join(', ')}` : ''}</div></div><span class="qstep"><button data-act="rqty" data-id="${l.id}" data-d="-1" aria-label="Less" ${n > 0 ? '' : 'disabled'}>${icon('minus', 'xs')}</button><span>${n}</span><button data-act="rqty" data-id="${l.id}" data-d="1" aria-label="More" ${n < left(l) ? '' : 'disabled'}>${icon('plus', 'xs')}</button></span></div>`; }).join('')}</div>
       </div>
       <div><span class="flabel">Reason</span><div class="chips">${['Wrong Item', 'Quality Issue', 'Not Needed', 'Other'].map(x => `<button class="ch ${m.reason === x ? 'on' : ''}" data-act="rreason" data-v="${x}">${x}</button>`).join('')}</div>${m.reason === 'Other' ? `<input class="input rnote" id="rnote" data-model="modal.note" value="${esc(m.note)}" placeholder="Describe the reason" aria-label="Describe the reason" autocomplete="off">` : ''}</div>
       <div><span class="flabel">Refund To</span><div class="chips">${tos.map(([k, l]) => `<button class="ch ${m.to === k ? 'on' : ''}" data-act="rto" data-v="${k}">${l}</button>`).join('')}</div></div>
-      <div class="rtotal"><span><b>Refund</b><span class="help">${q.items} item${q.items === 1 ? '' : 's'} Â· GST ${money2(q.tax)}${q.pointsBack ? ` Â· âˆ’${ptsLabel(q.pointsBack)}` : ''}${q.pointsReturned ? ` Â· +${ptsLabel(q.pointsReturned)} returned` : ''}</span></span><span class="v">${money(q.amount)}</span></div>
+      <div class="rtotal"><span><b>Refund</b><span class="help">${q.items} item${q.items === 1 ? '' : 's'} · GST ${money2(q.tax)}${q.pointsBack ? ` · −${ptsLabel(q.pointsBack)}` : ''}${q.pointsReturned ? ` · +${ptsLabel(q.pointsReturned)} returned` : ''}</span></span><span class="v">${money(q.amount)}</span></div>
       <p class="help" style="margin:0">Items return to stock. Charges are refunded only with the whole bill. A manager's PIN is needed, and a refund bill prints.</p>
     </div>
     <div class="sheet-foot"><button class="btn btn-ghost" data-act="closeModal">Cancel</button><span class="grow"></span><button class="btn btn-primary btn-lg" data-act="refundGo" ${ok ? '' : 'disabled'}>${icon('shield', 'sm')}Refund ${money(q.amount)}</button></div>
@@ -3113,18 +3046,18 @@ function modalVoid() {
   const back = [r.parts.cash ? `${money(r.parts.cash)} cash from the drawer` : '', terminal ? `${money(terminal)} back on the HDFC terminal` : ''].filter(Boolean).join(' and ') || (r.agg ? `Nothing: ${r.agg.platform} settles with its customer` : 'Nothing: the bill was complimentary');
   const ok = m.reason && (m.reason !== 'Other' || m.note.trim());
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="sheet-art" style="--c:var(--red);color:var(--red-ink)">${icon('ban', 'xl')}</div><div class="grow"><h3>Void Bill</h3><p>${r.name} Â· ${esc(r.method)} Â· ${r.time} Â· ${money(r.t.total)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="sheet-art" style="--c:var(--red);color:var(--red-ink)">${icon('ban', 'xl')}</div><div class="grow"><h3>Void Bill</h3><p>${r.name} · ${esc(r.method)} · ${r.time} · ${money(r.t.total)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:14px">
       <div class="note note-warn">${icon('warn', 'sm')}<span>The whole bill is cancelled. Its number stays on today's list marked <b>Voided</b>, and none of it counts as a sale. To take back only some items, use Refund.</span></div>
       <div class="rsum">
         <div class="kv"><span>Give Back</span><span>${back}</span></div>
         <div class="kv"><span>Stock</span><span>${r.t.items} item${r.t.items === 1 ? '' : 's'} back in stock</span></div>
-        ${r.cust && r.t.earn ? `<div class="kv"><span>Points</span><span>âˆ’${ptsLabel(r.t.earn)} taken back${r.t.points ? ` Â· +${r.t.points} returned` : ''}</span></div>` : ''}
+        ${r.cust && r.t.earn ? `<div class="kv"><span>Points</span><span>−${ptsLabel(r.t.earn)} taken back${r.t.points ? ` · +${r.t.points} returned` : ''}</span></div>` : ''}
       </div>
       <div><span class="flabel">Reason</span><div class="chips">${['Entered By Mistake', 'Customer Cancelled', 'Payment Failed', 'Other'].map(x => `<button class="ch ${m.reason === x ? 'on' : ''}" data-act="vreason" data-v="${x}">${x}</button>`).join('')}</div>${m.reason === 'Other' ? `<input class="input rnote" id="vnote" data-model="modal.note" value="${esc(m.note)}" placeholder="Describe the reason" aria-label="Describe the reason" autocomplete="off">` : ''}</div>
       <p class="help" style="margin:0">Only today's bills can be voided. An owner or Outlet Manager approves with their PIN.</p>
     </div>
-    <div class="sheet-foot"><button class="btn btn-ghost" data-act="closeModal">Cancel</button><span class="grow"></span><button class="btn btn-danger btn-lg" data-act="voidGo" data-primary ${ok ? '' : 'disabled'}>${icon('shield', 'sm')}Void Bill Â· ${money(r.t.total)}</button></div>
+    <div class="sheet-foot"><button class="btn btn-ghost" data-act="closeModal">Cancel</button><span class="grow"></span><button class="btn btn-danger btn-lg" data-act="voidGo" data-primary ${ok ? '' : 'disabled'}>${icon('shield', 'sm')}Void Bill · ${money(r.t.total)}</button></div>
   </div>`;
 }
 
@@ -3132,7 +3065,7 @@ function modalDelHeld() {
   const h = state.heldList.find(x => x.id === state.modal.id);
   const t = calc(h.order);
   return `<div class="sheet sm" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="grow"><h3>Delete This Held Bill?</h3><p>${esc(h.label)} Â· ${t.items} item${t.items === 1 ? '' : 's'} Â· ${money(t.total)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="grow"><h3>Delete This Held Bill?</h3><p>${esc(h.label)} · ${t.items} item${t.items === 1 ? '' : 's'} · ${money(t.total)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body"><p class="muted" style="margin:0">It is removed from Held for good. Nothing was billed, so no stock or number is touched.</p></div>
     <div class="sheet-foot"><button class="btn btn-ghost" data-act="closeModal">Keep It</button><span class="grow"></span><button class="btn btn-danger" data-act="delHeldGo" data-primary>${icon('trash', 'sm')}Delete</button></div>
   </div>`;
@@ -3155,12 +3088,12 @@ function renderZ(z) {
   const now = new Date();
   return `<div class="paper">
     <div class="paidh">Z REPORT</div>
-    <div class="c"><div class="co">${OUTLET.legal}</div><div>${OUTLET.name} Â· ${OUTLET.counter}</div><div>GSTIN- ${OUTLET.gstin}</div></div>
+    <div class="c"><div class="co">${OUTLET.legal}</div><div>${OUTLET.name} · ${OUTLET.counter}</div><div>GSTIN- ${OUTLET.gstin}</div></div>
     <hr>
     ${row('Session', z.session)}
     ${row('Business Date', slipDate(z.closedAt))}
-    ${row('Opened', `${slipTime(z.openedAt)} Â· ${esc(firstName(z.openedBy))}`)}
-    ${row('Closed', `${slipTime(z.closedAt)} Â· ${esc(firstName(z.closedBy))}`)}
+    ${row('Opened', `${slipTime(z.openedAt)} · ${esc(firstName(z.openedBy))}`)}
+    ${row('Closed', `${slipTime(z.closedAt)} · ${esc(firstName(z.closedBy))}`)}
     <hr><div class="zs">SALES</div>
     ${row('Bills', `${st.bills}${st.first ? ` (${st.first.slice(-6)} to ${st.last.slice(-6)})` : ''}`)}
     ${row('Items Sold', st.items)}
@@ -3175,7 +3108,7 @@ function renderZ(z) {
     ${row('Round Off', billAmt(st.roundOff))}
     ${row('Total Sales', billAmt(st.gross), 'b')}
     ${row(`Refunds (${st.refunds})`, neg(st.refundTotal))}
-    <div class="gt"><span>Net Sales</span><span>â‚¹ ${billAmt(st.net)}</span></div>
+    <div class="gt"><span>Net Sales</span><span>₹ ${billAmt(st.net)}</span></div>
     ${st.voids ? `<div class="c sub">${st.voids} voided bill${st.voids === 1 ? '' : 's'} (${billAmt(st.voidTotal)}) not counted</div>` : ''}
     <hr><div class="zs">PAYMENTS</div>
     ${row('Cash', billAmt(st.cash))}
@@ -3206,7 +3139,7 @@ function renderZ(z) {
 function modalZ() {
   const z = state.modal.z;
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="grow"><h3>Z Report Â· Owner's Copy</h3><p>${z.session} Â· closed ${timeFmt(z.closedAt)} by ${esc(z.closedBy)} Â· sent to ${maskPhone(OUTLET.owner.phone)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="grow"><h3>Z Report · Owner's Copy</h3><p>${z.session} · closed ${timeFmt(z.closedAt)} by ${esc(z.closedBy)} · sent to ${maskPhone(OUTLET.owner.phone)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px"><div class="note note-info">${icon('info', 'sm')}<span>Prototype only: what ${esc(OUTLET.owner.name)} (Owner) receives on WhatsApp when the counter closes. The counter never shows it.</span></div><div class="paper-wrap">${renderZ(z)}</div></div>
     <div class="sheet-foot"><span class="grow"></span><button class="btn btn-primary" data-act="closeModal" data-primary>Done</button></div>
   </div>`;
@@ -3237,14 +3170,14 @@ function modalLedger() {
   const rows = ledgerOf(m.phone);
   const aw = pointsAwards(m.phone);
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><span class="avatar lg" style="background:oklch(0.5 0.13 150)">${c.name ? initials(c.name) : icon('user', 'lg')}</span><div class="grow"><h3>${esc(c.name || `+91 ${fmtPhone(m.phone)}`)}</h3><p>${c.name ? `+91 ${fmtPhone(m.phone)} Â· ` : ''}Member since ${c.since}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><span class="avatar lg" style="background:oklch(0.5 0.13 150)">${c.name ? initials(c.name) : icon('user', 'lg')}</span><div class="grow"><h3>${esc(c.name || `+91 ${fmtPhone(m.phone)}`)}</h3><p>${c.name ? `+91 ${fmtPhone(m.phone)} · ` : ''}Member since ${c.since}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px">
       <div class="lstats">
         <div class="g"><span class="k">Points</span><span class="v">${inr0.format(c.points)}</span><span class="s">Worth ${money(c.points * LOYALTY.pointValue)}</span></div>
         <div><span class="k">Total Spent</span><span class="v">${money(c.spent)}</span><span class="s">Since ${c.since}</span></div>
-        <div class="${aw.today >= LOYALTY.dailyLimit || aw.month >= LOYALTY.monthlyLimit ? 'w' : ''}"><span class="k">Bills With Points</span><span class="v">${aw.today} / ${LOYALTY.dailyLimit}</span><span class="s">Today Â· ${aw.month} / ${LOYALTY.monthlyLimit} this month</span></div>
+        <div class="${aw.today >= LOYALTY.dailyLimit || aw.month >= LOYALTY.monthlyLimit ? 'w' : ''}"><span class="k">Bills With Points</span><span class="v">${aw.today} / ${LOYALTY.dailyLimit}</span><span class="s">Today · ${aw.month} / ${LOYALTY.monthlyLimit} this month</span></div>
       </div>
-      ${rows.length ? `<div class="ltable"><div class="lrow h"><span>Date</span><span>Type</span><span>Bill</span><span>Points</span><span>Balance</span></div>${rows.map(x => `<div class="lrow"><span class="d"><b>${x.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b><span>${timeFmt(x.at)}</span></span><span><span class="tag ${x.tag}">${x.type}</span></span><span class="mono">${x.bill}</span><span class="p ${x.pts < 0 ? 'm' : ''}">${x.pts > 0 ? '+' : 'âˆ’'}${Math.abs(x.pts)}</span><span>${inr0.format(x.balance)}</span></div>`).join('')}</div>` : `<div class="cempty">${icon('sparkles', 'sm')}<span>No points yet. This customer earns 1 point for every â‚¹${LOYALTY.earnPer} spent.</span></div>`}
+      ${rows.length ? `<div class="ltable"><div class="lrow h"><span>Date</span><span>Type</span><span>Bill</span><span>Points</span><span>Balance</span></div>${rows.map(x => `<div class="lrow"><span class="d"><b>${x.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b><span>${timeFmt(x.at)}</span></span><span><span class="tag ${x.tag}">${x.type}</span></span><span class="mono">${x.bill}</span><span class="p ${x.pts < 0 ? 'm' : ''}">${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}</span><span>${inr0.format(x.balance)}</span></div>`).join('')}</div>` : `<div class="cempty">${icon('sparkles', 'sm')}<span>No points yet. This customer earns 1 point for every ₹${LOYALTY.earnPer} spent.</span></div>`}
       <p class="help" style="margin:0">The latest movements at every outlet. The full ledger is on the franchise panel under Customers.</p>
     </div>
     <div class="sheet-foot">${m.back ? `<button class="btn btn-ghost" data-act="ledgerBack">${icon('arrowLeft', 'sm')}Back</button>` : ''}<span class="grow"></span><button class="btn btn-primary" data-act="${m.back ? 'ledgerBack' : 'closeModal'}" data-primary>${m.back ? 'Back To The Customer' : 'Done'}</button></div>
@@ -3261,18 +3194,18 @@ function modalSync() {
   if (!state.online) {
     note = `<div class="note note-warn">${icon('offline', 'sm')}<span>No connection. ${q ? `${q === 1 ? 'This bill is' : `These ${q} bills are`} kept safely on this device and sent by ${q === 1 ? 'itself' : 'themselves'} when it returns.` : 'Nothing is waiting. New cash bills stay on this device until it returns.'}</span></div>`;
   } else if (state.syncing) {
-    note = `<div class="note note-info">${icon('refresh', 'sm spin')}<span>Sending ${q} to HQâ€¦</span></div>`;
+    note = `<div class="note note-info">${icon('refresh', 'sm spin')}<span>Sending ${q} to HQ…</span></div>`;
   } else if (failed) {
     note = `<div class="note note-warn">${icon('warn', 'sm')}<span>${failed === 1 ? 'One bill' : `${failed} bills`} could not be sent: HQ did not answer in time. Nothing is lost; ${failed === 1 ? 'it stays' : 'they stay'} on this device and ${failed === 1 ? 'is' : 'are'} retried every 30 seconds.</span></div>`;
   } else {
     note = `<div class="note note-green">${icon('checkCircle', 'sm')}<span>Everything is at HQ. Last synced at ${timeFmt(state.lastSync)}.</span></div>`;
   }
-  const status = r => state.syncing && state.online ? `<span class="tag tag-blue">${icon('refresh', 'xs spin')}Sending</span>` : r.syncError ? `<span class="tag tag-red" title="${esc(r.syncError)}">Failed Â· Retrying</span>` : '<span class="tag tag-grey">Waiting</span>';
+  const status = r => state.syncing && state.online ? `<span class="tag tag-blue">${icon('refresh', 'xs spin')}Sending</span>` : r.syncError ? `<span class="tag tag-red" title="${esc(r.syncError)}">Failed · Retrying</span>` : '<span class="tag tag-grey">Waiting</span>';
   const rows = [
-    ...bills.map(r => `<div class="qrow ${r.syncError && !state.syncing ? 'fail' : ''}"><span class="qn">${icon('receipt', 'sm')}<span><b>${r.name}</b><span>${r.time} Â· ${esc(r.method)}${r.cust ? ` Â· ${maskPhone(r.cust.phone)}` : ''}</span></span></span><span class="qa">${money(r.t.total)}</span><span class="qs">${status(r)}</span></div>`),
+    ...bills.map(r => `<div class="qrow ${r.syncError && !state.syncing ? 'fail' : ''}"><span class="qn">${icon('receipt', 'sm')}<span><b>${r.name}</b><span>${r.time} · ${esc(r.method)}${r.cust ? ` · ${maskPhone(r.cust.phone)}` : ''}</span></span></span><span class="qa">${money(r.t.total)}</span><span class="qs">${status(r)}</span></div>`),
   ].join('');
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="sheet-art" style="--c:var(--blue);color:var(--blue-ink)">${icon('cloudUp', 'xl')}</div><div class="grow"><h3>Sync With HQ</h3><p>${state.online ? `Online Â· last synced ${timeFmt(state.lastSync)}` : 'Offline Â· bills stay on this device'}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="sheet-art" style="--c:var(--blue);color:var(--blue-ink)">${icon('cloudUp', 'xl')}</div><div class="grow"><h3>Sync With HQ</h3><p>${state.online ? `Online · last synced ${timeFmt(state.lastSync)}` : 'Offline · bills stay on this device'}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body stack" style="gap:12px">
       ${note}
       ${q ? `<div class="qlist">${rows}</div>` : ''}
@@ -3307,11 +3240,11 @@ function renderRefundPaper(rf) {
     <hr>
     <div class="rt"><span></span><span>Taxable Value</span><span></span><span>(${billAmt(rf.taxable)})</span></div>
     <div class="rt"><span></span><span>CGST + SGST</span><span></span><span>(${billAmt(rf.tax)})</span></div>
-    <div class="gt"><span>Refund Total</span><span>â‚¹ ${billAmt(rf.amount)}</span></div>
+    <div class="gt"><span>Refund Total</span><span>₹ ${billAmt(rf.amount)}</span></div>
     <hr>
-    <div>Refunded via ${rf.to === 'cash' ? 'Cash' : `${rf.method} (terminal)`}${rf.ref ? ` Â· ${esc(rf.ref)}` : ''}</div>
-    <div>Reason: ${esc(rf.reason)}${rf.note ? ` Â· ${esc(rf.note)}` : ''}</div>
-    ${rf.pointsBack || rf.pointsReturned ? `<div>Loyalty: ${[rf.pointsBack ? `-${rf.pointsBack} pts` : '', rf.pointsReturned ? `+${rf.pointsReturned} pts returned` : ''].filter(Boolean).join(' Â· ')}</div>` : ''}
+    <div>Refunded via ${rf.to === 'cash' ? 'Cash' : `${rf.method} (terminal)`}${rf.ref ? ` · ${esc(rf.ref)}` : ''}</div>
+    <div>Reason: ${esc(rf.reason)}${rf.note ? ` · ${esc(rf.note)}` : ''}</div>
+    ${rf.pointsBack || rf.pointsReturned ? `<div>Loyalty: ${[rf.pointsBack ? `-${rf.pointsBack} pts` : '', rf.pointsReturned ? `+${rf.pointsReturned} pts returned` : ''].filter(Boolean).join(' · ')}</div>` : ''}
     <hr>
     <div class="c">FSSAI Lic No. ${OUTLET.fssai}</div>
   </div>`;
@@ -3321,7 +3254,7 @@ function modalBill() {
   const rc = findSale(state.modal.name);
   if (rc.kind === 'refund') {
     return `<div class="sheet md" role="dialog" aria-modal="true">
-      <div class="sheet-head"><div class="grow"><h3>Refund ${rc.name}</h3><p>${rc.date}, ${rc.time} Â· ${rc.to === 'cash' ? 'Cash' : rc.method} Â· ${money(rc.amount)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+      <div class="sheet-head"><div class="grow"><h3>Refund ${rc.name}</h3><p>${rc.date}, ${rc.time} · ${rc.to === 'cash' ? 'Cash' : rc.method} · ${money(rc.amount)}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
       <div data-scroll="modal" class="sheet-body"><div class="paper-wrap">${renderRefundPaper(rc)}</div></div>
       <div class="sheet-foot"><span class="help grow">Printed when the refund was made. Bills are not reprinted.</span><button class="btn btn-primary" data-act="closeModal" data-primary>Done</button></div>
     </div>`;
@@ -3330,10 +3263,10 @@ function modalBill() {
   const withKot = live && rc.k === 0;
   const kot = withKot && state.modal.view === 'kot';
   const foot = kot
-    ? `<span class="help grow">Token ${rc.token} Â· printed ${rc.kot === 1 ? 'once' : `${rc.kot} times`}</span><button class="btn btn-primary" data-act="reprintKot" data-name="${rc.name}">${icon('printer', 'sm')}Print KOT</button>`
+    ? `<span class="help grow">Token ${rc.token} · printed ${rc.kot === 1 ? 'once' : `${rc.kot} times`}</span><button class="btn btn-primary" data-act="reprintKot" data-name="${rc.name}">${icon('printer', 'sm')}Print KOT</button>`
     : `<span class="help grow">${rc.printed ? 'Printed once. Bills are not reprinted.' : 'Not printed yet: it can be printed once.'}</span>${live && !rc.agg ? `<button class="btn ${rc.printed ? 'btn-primary' : 'btn-secondary'}" data-act="resend" data-name="${rc.name}" ${state.online ? '' : 'disabled'}>${icon('chat', 'sm')}${rc.sent ? 'Resend E-Bill' : 'Send E-Bill'}</button>` : ''}${rc.printed ? '' : `<button class="btn btn-primary" data-act="printBill" data-name="${rc.name}">${icon('printer', 'sm')}Print Bill</button>`}`;
   return `<div class="sheet md" role="dialog" aria-modal="true">
-    <div class="sheet-head"><div class="grow"><h3>Bill ${rc.name}</h3><p>${rc.date}, ${rc.time} Â· ${esc(rc.method)} Â· ${money(rc.t.total)}${rc.offline ? ' Â· waiting to sync' : ''}${live ? '' : ' Â· voided'}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
+    <div class="sheet-head"><div class="grow"><h3>Bill ${rc.name}</h3><p>${rc.date}, ${rc.time} · ${esc(rc.method)} · ${money(rc.t.total)}${rc.offline ? ' · waiting to sync' : ''}${live ? '' : ' · voided'}</p></div><button class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Close">${icon('x')}</button></div>
     <div data-scroll="modal" class="sheet-body">${withKot ? `<div class="seg billseg"><button class="${kot ? '' : 'active'}" data-act="billView" data-v="bill">${icon('receipt', 'sm')}Bill</button><button class="${kot ? 'active' : ''}" data-act="billView" data-v="kot">${icon('list', 'sm')}KOT</button></div>` : ''}<div class="paper-wrap">${kot ? renderKot(rc) : renderPaper(rc)}</div></div>
     <div class="sheet-foot">${foot}</div>
   </div>`;
@@ -3342,36 +3275,36 @@ function modalBill() {
 const DEMO_JUMPS = [
   ['signin', 'Cashier sign-in'],
   ['pin', 'PIN entry'],
-  ['first', 'New device Â· owner set-up'],
-  ['firstoutlet', 'New device Â· choose outlet'],
+  ['first', 'New device · owner set-up'],
+  ['firstoutlet', 'New device · choose outlet'],
   ['preparing', 'Getting the counter ready'],
-  ['preparingfailed', 'Getting ready Â· menu not downloaded'],
+  ['preparingfailed', 'Getting ready · menu not downloaded'],
   ['linked', 'Device just linked'],
   ['locked', 'Counter locked'],
   ['lockedreload', 'Counter locked after a reload'],
   ['signedout', 'Device signed out'],
   ['open', 'Open counter'],
-  ['sale', 'Billing Â· empty'],
-  ['incl', 'Inclusive (b) Â· billing'],
-  ['excl', 'Exclusive (f) Â· billing'],
-  ['billincl', 'Inclusive (b) Â· bill'],
-  ['billexcl', 'Exclusive (f) Â· bill'],
+  ['sale', 'Billing · empty'],
+  ['incl', 'Inclusive (b) · billing'],
+  ['excl', 'Exclusive (f) · billing'],
+  ['billincl', 'Inclusive (b) · bill'],
+  ['billexcl', 'Exclusive (f) · bill'],
   ['compare', 'Compare (b) and (f)'],
-  ['bill', 'Billing Â· items'],
+  ['bill', 'Billing · items'],
   ['addons', 'Add-ons'],
   ['search', 'Short code search'],
   ['lookup', 'Customer lookup'],
-  ['newcust', 'New customer Â· name optional'],
+  ['newcust', 'New customer · name optional'],
   ['customer', 'Customer + points'],
   ['charges', 'Charges set by HQ'],
   ['otp', 'Redeem with a manager PIN'],
   ['approval', 'Manager approval'],
   ['takeaway', 'Takeaway'],
-  ['delivery', 'Delivery Â· Self'],
-  ['swiggy', 'Delivery Â· Swiggy'],
+  ['delivery', 'Delivery · Self'],
+  ['swiggy', 'Delivery · Swiggy'],
   ['terminal', 'Card on terminal'],
   ['part', 'Part payment'],
-  ['partmanual', 'Part payment Â· reference by hand'],
+  ['partmanual', 'Part payment · reference by hand'],
   ['saved', 'After Save & Print'],
   ['billview', 'Bill preview'],
   ['kot', 'KOT for the kitchen'],
@@ -3384,18 +3317,18 @@ const DEMO_JUMPS = [
   ['void', 'Void a bill'],
   ['history', 'Order history'],
   ['ledger', 'Points history'],
-  ['closeblocked', 'Close Â· not ready'],
+  ['closeblocked', 'Close · not ready'],
   ['close', 'Close counter'],
-  ['closeshort', 'Close Â· cash short'],
+  ['closeshort', 'Close · cash short'],
   ['pointslimit', 'Points limit reached'],
   ['stock', 'Stock count'],
-  ['stockreview', 'Stock count Â· differences'],
-  ['stockdone', 'Stock count Â· submitted'],
-  ['closed', 'Counter closed Â· Z sent'],
-  ['zreport', "Z report Â· owner's copy"],
-  ['queued', 'Offline Â· bills queued'],
+  ['stockreview', 'Stock count · differences'],
+  ['stockdone', 'Stock count · submitted'],
+  ['closed', 'Counter closed · Z sent'],
+  ['zreport', "Z report · owner's copy"],
+  ['queued', 'Offline · bills queued'],
   ['syncqueue', 'Sync queue'],
-  ['syncerror', 'Sync failed Â· retry'],
+  ['syncerror', 'Sync failed · retry'],
   ['lownumbers', 'Bill numbers running low'],
   ['nonumbers', 'No bill numbers left']
 ];
@@ -3407,9 +3340,9 @@ function renderDemo() {
     <div class="grp"><span>Connection</span><div class="dseg"><button class="${state.online ? 'on' : ''}" data-act="demoOnline" data-v="1">Online</button><button class="${state.online ? '' : 'on'}" data-act="demoOnline" data-v="0">Offline</button></div></div>
     <div class="grp"><span>Device</span><div class="dseg"><button class="${state.device === 'counter' ? 'on' : ''}" data-act="demoDevice" data-v="counter">Counter Screen</button><button class="${state.device === 'phone' ? 'on' : ''}" data-act="demoDevice" data-v="phone">Phone</button></div></div>
     <div class="grp"><span>Theme</span><div class="dseg"><button class="${state.theme === 'light' ? 'on' : ''}" data-act="demoTheme" data-v="light">Light</button><button class="${state.theme === 'dark' ? 'on' : ''}" data-act="demoTheme" data-v="dark">Dark</button></div></div>
-    <div class="grp"><span>Outlet tax setting (set by HQ)</span><div class="dseg"><button class="${state.group === 'standard' ? 'on' : ''}" data-act="demoGroup" data-v="standard">Inclusive (b)</button><button class="${state.group === 'mall' ? 'on' : ''}" data-act="demoGroup" data-v="mall">Exclusive (f)</button></div><p class="demo-note" style="margin-top:6px">Comes from the outlet's group: Outlet Groups â†’ GST on prices (D-60). The POS only reads it; the cashier cannot change it.</p></div>
+    <div class="grp"><span>Outlet tax setting (set by HQ)</span><div class="dseg"><button class="${state.group === 'standard' ? 'on' : ''}" data-act="demoGroup" data-v="standard">Inclusive (b)</button><button class="${state.group === 'mall' ? 'on' : ''}" data-act="demoGroup" data-v="mall">Exclusive (f)</button></div><p class="demo-note" style="margin-top:6px">Comes from the outlet's group: Outlet Groups → GST on prices (D-60). The POS only reads it; the cashier cannot change it.</p></div>
     <div class="grp"><span>Jump to a screen</span><div class="jumps">${DEMO_JUMPS.map(([k, l]) => `<button data-act="jump" data-k="${k}">${l}</button>`).join('')}</div></div>
-    <p class="demo-note">Rounds 1â€“3 approved; then the client's review of 6 Nov: discounts set by HQ, no bill reprints (KOT and E-Bill resend stay), loyalty points limits per number, charges set by HQ only, no sales figures or Z report at the counter (the Z report goes to the owner), and a daily stock count. The day starts with sample bills from 10:12 am; Phone shows the till in a 390 Ã— 844 frame, as on a phone. Menu photos: put <span class="mono">images/&lt;item&gt;.jpg</span> next to this file (e.g. vanilla.jpg); without one the item shows the one placeholder picture (the till does the same, pos-review-5). Screens also open from the address bar, e.g. <span class="mono">#bill&amp;dark</span>.</p>
+    <p class="demo-note">Rounds 1–3 approved; then the client's review of 6 Nov: discounts set by HQ, no bill reprints (KOT and E-Bill resend stay), loyalty points limits per number, charges set by HQ only, no sales figures or Z report at the counter (the Z report goes to the owner), and a daily stock count. The day starts with sample bills from 10:12 am; Phone shows the till in a 390 × 844 frame, as on a phone. Menu photos: put <span class="mono">images/&lt;item&gt;.jpg</span> next to this file (e.g. vanilla.jpg); without one the item shows the one placeholder picture (the till does the same, pos-review-5). Screens also open from the address bar, e.g. <span class="mono">#bill&amp;dark</span>.</p>
   </div>` : ''}`;
 }
 
@@ -3467,7 +3400,7 @@ function addLine(tile, addons, qty, editLineId) {
 function pickTile(key) {
   const tile = TILE_BY_KEY[key];
   if (tile.size.stock === 'out') {
-    toast(`${esc(tile.item.name)}${tile.size.label ? ' Â· ' + tile.size.label : ''}: stock shows 0 left`, 'warn');
+    toast(`${esc(tile.item.name)}${tile.size.label ? ' · ' + tile.size.label : ''}: stock shows 0 left`, 'warn');
   }
   if (tile.item.groups.length) {
     openAddons(key);
@@ -3585,7 +3518,7 @@ function runTerminal() {
 
 function terminalDone() {
   const m = state.modal;
-  const ref = m.manual ? `${m.method === 'card' ? 'RRN' : 'UTR'} ${m.ref}` : m.method === 'card' ? 'Visa â€¢â€¢4821 Â· RRN 430212775190' : 'UTR 430217895512';
+  const ref = m.manual ? `${m.method === 'card' ? 'RRN' : 'UTR'} ${m.ref}` : m.method === 'card' ? 'Visa ••4821 · RRN 430212775190' : 'UTR 430217895512';
   if (m.op === 'refund') {
     completeRefund(m.payload, ref);
   } else if (m.op === 'void') {
@@ -3603,7 +3536,7 @@ function completeRefund(p, ref) {
   state.sales.unshift(rf);
   state.modal = null;
   state.sel = r.name;
-  toast(`Refund ${rf.name} Â· ${rf.to === 'cash' ? `give ${money(rf.amount)} back from the drawer` : `${money(rf.amount)} back on the terminal`} Â· refund bill printing`, 'undo');
+  toast(`Refund ${rf.name} · ${rf.to === 'cash' ? `give ${money(rf.amount)} back from the drawer` : `${money(rf.amount)} back on the terminal`} · refund bill printing`, 'undo');
 }
 
 function completeVoid(p, ref) {
@@ -3618,7 +3551,7 @@ function completeVoid(p, ref) {
   state.modal = null;
   state.sel = r.name;
   const back = [r.parts.cash ? `give ${money(r.parts.cash)} back from the drawer` : '', r.parts.card + r.parts.upi ? `${money(r.parts.card + r.parts.upi)} back on the terminal` : ''].filter(Boolean).join(' and ');
-  toast(`${r.name} voided Â· ${back || 'nothing to give back'}`, 'ban');
+  toast(`${r.name} voided · ${back || 'nothing to give back'}`, 'ban');
 }
 
 function makeReceipt(o, opts) {
@@ -3871,8 +3804,8 @@ function finish(mode, extra = {}) {
   state.order = newOrder();
   state.modal = null;
   state.q = '';
-  const what = mode === 'print' ? 'bill and KOT printing' : mode === 'ebill' ? `KOT printing Â· E-Bill sent to ${maskPhone(rc.sent)}` : mode === 'both' ? `bill and KOT printing Â· E-Bill sent to ${maskPhone(rc.sent)}` : 'KOT printing';
-  toast(`${rc.name} Â· ${what}${rc.change > 0 ? ` Â· return ${money(rc.change)}` : ''}`, mode === 'save' ? 'checkCircle' : mode === 'print' ? 'printer' : 'chat');
+  const what = mode === 'print' ? 'bill and KOT printing' : mode === 'ebill' ? `KOT printing · E-Bill sent to ${maskPhone(rc.sent)}` : mode === 'both' ? `bill and KOT printing · E-Bill sent to ${maskPhone(rc.sent)}` : 'KOT printing';
+  toast(`${rc.name} · ${what}${rc.change > 0 ? ` · return ${money(rc.change)}` : ''}`, mode === 'save' ? 'checkCircle' : mode === 'print' ? 'printer' : 'chat');
 }
 
 function holdOrder(note) {
@@ -3893,7 +3826,7 @@ function resumeHeld(id) {
   state.tab = 'sale';
   state.billOpen = true;
   state.focusNext = 'q';
-  toast(`Resumed â€œ${esc(h.label)}â€ Â· ${calc(h.order).items} items on the till`, 'pauseCircle');
+  toast(`Resumed “${esc(h.label)}” · ${calc(h.order).items} items on the till`, 'pauseCircle');
 }
 
 function findBill() {
@@ -4061,7 +3994,7 @@ const actions = {
     const s = state.stock;
     const off = stockRows().filter(r => r.d !== 0);
     s.done = { at: new Date(), by: state.cashier.name, items: STOCK.length, off, remark: s.remark.trim() };
-    toast(off.length ? `Stock count submitted Â· ${off.length} difference${off.length === 1 ? '' : 's'} sent to the owner for approval` : 'Stock count submitted Â· everything matches', 'box');
+    toast(off.length ? `Stock count submitted · ${off.length} difference${off.length === 1 ? '' : 's'} sent to the owner for approval` : 'Stock count submitted · everything matches', 'box');
   },
   selSale: d => { if (state.sel !== d.name) { state.resetDet = true; } state.sel = d.name; state.detOpen = true; },
   openOrig: d => {
@@ -4127,7 +4060,7 @@ const actions = {
     const h = state.heldList.find(x => x.id === state.modal.id);
     state.heldList = state.heldList.filter(x => x.id !== h.id);
     state.modal = null;
-    toast(`Held bill â€œ${esc(h.label)}â€ deleted`, 'trash');
+    toast(`Held bill “${esc(h.label)}” deleted`, 'trash');
   },
   closeGo: () => {
     const s = state.session;
@@ -4243,11 +4176,11 @@ const actions = {
       return;
     }
     if (!c) {
-      toast(`${maskPhone(m.phone)} added Â· points are added when the bill syncs`, 'sparkles');
+      toast(`${maskPhone(m.phone)} added · points are added when the bill syncs`, 'sparkles');
       return;
     }
     const earn = calc(state.order).earn;
-    toast(c.points ? `${esc(custLabel(c, m.phone))} added Â· ${inr0.format(c.points)} points` : `${esc(custLabel(c, m.phone))} added${earn ? ` Â· earns ${earn} point${earn === 1 ? '' : 's'} on this bill` : ' Â· earns 1 point for every â‚¹100'}`, 'sparkles');
+    toast(c.points ? `${esc(custLabel(c, m.phone))} added · ${inr0.format(c.points)} points` : `${esc(custLabel(c, m.phone))} added${earn ? ` · earns ${earn} point${earn === 1 ? '' : 's'} on this bill` : ' · earns 1 point for every ₹100'}`, 'sparkles');
   },
   discount: () => { state.modal = { type: 'discount' }; },
   pickDisc: d => pickDiscount(d.id),
@@ -4274,7 +4207,7 @@ const actions = {
     const by = APPROVERS.find(a => a.id === m.approver).name;
     state.order.redeem = m.points;
     state.modal = null;
-    toast(`${inr0.format(m.points)} points redeemed Â· approved by ${esc(by)}`, 'sparkles');
+    toast(`${inr0.format(m.points)} points redeemed · approved by ${esc(by)}`, 'sparkles');
   },
   approver: d => { state.modal.approver = d.id; state.modal.pin = ''; state.modal.error = ''; },
   apin: d => {
@@ -4311,7 +4244,7 @@ const actions = {
   confirmHold: () => {
     const label = holdOrder(state.modal.label);
     state.modal = null;
-    toast(`Held as â€œ${esc(label)}â€ Â· find it under Held`, 'pauseCircle');
+    toast(`Held as “${esc(label)}” · find it under Held`, 'pauseCircle');
   },
   method: d => { state.order.pay = { method: d.m, paid: '' }; },
   save: d => save(d.mode),
@@ -4681,7 +4614,7 @@ function orderFrom(spec) {
 const SEED_NAMES = ['Rahul Mehra', 'Sana Qureshi', '', 'Vikram Bhatia', 'Ananya Gupta', 'Harpreet Kaur', '', 'Ishaan Arora', 'Pooja Nair', 'Dev Malhotra', '', 'Simran Kohli', 'Aditya Rao', 'Meher Sethi', 'Kunal Batra', '', 'Tanvi Shah', 'Rohan Das', 'Nikita Bansal', 'Arnav Sood'];
 const seedPhone = i => `97${pad((i * 7919 * 131 + 1234567) % 100000000, 8)}`;
 const STAFF_BY = { a: 'Aman Verma', p: 'Priya Singh', n: 'Neha Arora' };
-const TERM_REF = { card: 'Visa â€¢â€¢4821 Â· RRN 430212775190', upi: 'UTR 430217895512', part: 'Visa â€¢â€¢7310 Â· RRN 430212779406' };
+const TERM_REF = { card: 'Visa ••4821 · RRN 430212775190', upi: 'UTR 430217895512', part: 'Visa ••7310 · RRN 430212779406' };
 
 const TODAY = [
   ['10:12', 'a', { items: [['vanilla', '18', 2, [['serve', 'cup'], ['top', 'sprinkles']]], ['kkulfi', '050', 1]], paid: 500 }],
@@ -4973,7 +4906,7 @@ function applyPreset(key) {
     syncerror: () => { goOffline(3); state.online = true; state.sales.filter(r => r.offline).forEach((r, i) => { r.failOnce = false; if (i === 1) { r.syncError = 'HQ did not answer in time'; } else { r.offline = false; } }); state.heldList.forEach(h => { h.offline = false; }); state.modal = { type: 'sync' }; },
     lownumbers: () => { openSession(); state.nextBill = state.blockTo - 13; goOffline(2); },
     nonumbers: () => { openSession(); state.nextBill = state.blockTo - 1; goOffline(2); },
-    closed: () => { presets.closeshort(); state.close.remark = 'Two â‚¹50 notes and a â‚¹20 note short. Told Neha.'; actions.closeGo(); },
+    closed: () => { presets.closeshort(); state.close.remark = 'Two ₹50 notes and a ₹20 note short. Told Neha.'; actions.closeGo(); },
     zreport: () => { presets.closed(); state.modal = { type: 'zreport', z: state.lastClose }; },
     sale: () => { openSession(); state.order = newOrder(); state.lastBill = null; },
     bill: () => { openSession(); state.order = sampleBill(); state.order.pay.paid = '1000'; },

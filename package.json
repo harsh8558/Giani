@@ -6,13 +6,15 @@
     "node": ">=22.18.0 <27"
   },
   "scripts": {
-    "dev": "docker compose -f infra/docker-compose.yml up -d --wait && node --env-file-if-exists=.env node_modules/turbo/bin/turbo run dev",
+    "dev": "node --env-file-if-exists=.env node_modules/turbo/bin/turbo run dev",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --wait",
     "build": "node --env-file-if-exists=.env node_modules/turbo/bin/turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "db:migrate:dev": "pnpm --filter @gianis/database db:migrate:dev",
     "db:migrate:deploy": "pnpm --filter @gianis/database db:migrate:deploy",
+    "db:reset": "pnpm --filter @gianis/database db:reset",
     "db:seed": "pnpm --filter @gianis/database db:seed"
   },
   "devDependencies": {

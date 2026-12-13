@@ -4,20 +4,33 @@
 Implemented locally on 2026-12-12. See [the progress log](PROGRESS.md) for verification. Checkboxes track merged work.
 
 - [ ] pnpm workspace + Turborepo, shared tsconfig/eslint/prettier
-- [ ] Root scripts: `dev`, `build`, `lint`, `typecheck`, `test`, `db:migrate:dev`, `db:migrate:deploy`, `db:seed`
+- [ ] Root scripts: `dev`, `infra:up`, `build`, `lint`, `typecheck`, `test`, `db:migrate:dev`, `db:migrate:deploy`, `db:seed`
 - [ ] docker-compose with Postgres and Redis
 - [ ] CI: lint, typecheck, test, migrate on a scratch DB
 - [ ] One root `.env.example` shared by the apps and database tools
+- [x] Local development reset shortcut `pnpm db:reset`
 
 ## Phase 1 — Foundation
+Current priority is HQ. Complete its modules before building the dashboard, then resume franchise work.
+Foundation schema implemented locally. See [the progress log](PROGRESS.md) for deployment status.
 - [ ] Prisma schema: identity, outlets, devices, staff, roles, capabilities, audit log
-- [ ] Auth module: password login, refresh, logout
+- [x] First Main Admin account via `pnpm db:seed` (verified locally)
+- [x] Auth module: password login, refresh, logout (verified locally)
 - [ ] RBAC: `@Requires()` guard, outlet-scope guard, Prisma scoping extension
 - [ ] Outlets + owners CRUD in /admin (owner login creation)
-- [ ] Owner login and outlet switcher in /franchise
+- [x] Separate HQ and owner sign-in pages at /admin and /franchise
+- [x] HQ sidebar, menu search and header with account controls
+- [x] Giani ERP web branding, blue themes and official logo on sign-in and HQ header
+- [x] Persistent HQ navigation and loading skeletons for users and roles
+- [x] Align HQ loading states with the actual tables, cards and role editor
+- [x] Compact HQ sidebar, My Profile and Light, Dark or System appearance
+- [ ] Outlet switcher in /franchise
 - [ ] Staff and PIN management in /franchise
 - [ ] Device binding and revoke
-- [ ] Users and roles screens in /admin
+- [x] Users and roles screens in /admin/users
+- [x] HQ role directory, permission editor and role history
+- [x] Shared record history drawer and filters on HQ Users and Roles
+- [x] Smooth History drawer opening with reduced-motion support
 - [ ] Shared `ui-admin` layout, table, form, dialog components
 - [ ] Audit log writer and viewer
 
@@ -30,6 +43,7 @@ Implemented locally on 2026-12-12. See [the progress log](PROGRESS.md) for verif
 - [ ] Expiry and low-stock alert jobs
 
 ## Phase 3 — POS
+- [x] Match the POS wireframe to Giani web branding and unify numeric typography
 - [ ] Setup flow (owner login, pick outlet, download data)
 - [ ] PIN lock screen, counter lock/unlock
 - [ ] Open counter, billing, held bills

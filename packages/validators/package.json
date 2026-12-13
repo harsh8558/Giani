@@ -1,0 +1,11 @@
+{
+  "name": "@gianis/validators",
+  "private": true,
+  "exports": { "./auth": "./dist/auth.js", "./users": "./dist/users.js" },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint auth.ts users.ts"
+  },
+  "dependencies": { "zod": "^4.1.0" }
+}

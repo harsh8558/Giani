@@ -1,0 +1,209 @@
+.role-page .team-crumb button {
+  color: inherit;
+  padding: 0;
+}
+.role-page .team-crumb button:hover {
+  text-decoration: underline;
+}
+.role-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  gap: 12px;
+  margin: 24px 0 34px;
+}
+.role-stats div {
+  padding: 12px 15px;
+  border-left: 3px solid var(--giani-sky);
+}
+.role-stats div:nth-child(2) {
+  border-left-color: #13be68;
+}
+.role-stats div:last-child {
+  border-left-color: #f59e0b;
+}
+.role-stats span {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.role-stats strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 3px;
+}
+.role-page td {
+  padding-block: 3px;
+}
+.team .role-list {
+  min-width: 710px;
+}
+.team .role-list tbody tr {
+  height: 41px;
+}
+.role-page td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 155px;
+  max-width: 440px;
+}
+.role-page td:nth-child(3),
+.role-page td:nth-child(4) {
+  text-align: right;
+}
+.role-page th:nth-child(3) button,
+.role-page th:nth-child(4) button {
+  margin-left: auto;
+}
+.role-page td button:has(.lucide-clock-3) {
+  color: var(--ink);
+}
+.role-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.role-form .team-tabs {
+  padding: 8px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.role-form .team-tabs button {
+  border: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+.role-form .team-tabs [aria-pressed='true'] {
+  background: var(--canvas);
+}
+.role-form .team-tools {
+  border: none;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 13px;
+}
+.role-form .team-tools label {
+  flex: 1;
+  min-width: 130px;
+  margin: 0;
+}
+.role-form .team-tools button {
+  border: 1px solid var(--line);
+  padding: 7px 11px;
+  color: var(--ink);
+}
+.role-groups {
+  display: grid;
+  gap: 8px;
+  padding: 0 13px 13px;
+}
+.role-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px;
+  display: grid;
+  grid-template-columns: minmax(145px, 23%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.role-group label {
+  font-weight: 550;
+}
+.role-group input {
+  margin: 0;
+}
+.role-group span,
+.role-group svg,
+.role-general footer span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.role-group div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.role-group button {
+  background: var(--canvas);
+  padding: 3px 10px;
+  border-radius: 18px;
+}
+.role-group button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--highlight);
+}
+.role-group button:enabled:hover {
+  box-shadow: 0 0 0 1px var(--highlight);
+}
+.role-group button:disabled {
+  opacity: 0.55;
+}
+.role-general h2 {
+  font-size: 14px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0;
+}
+.role-general label {
+  display: grid;
+  margin: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 6px;
+}
+.role-general label b {
+  color: var(--highlight);
+}
+.role-general input,
+.role-general textarea {
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 9px;
+  color: var(--ink);
+}
+.role-general footer {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  padding: 12px;
+}
+.role-general footer span {
+  margin-right: auto;
+}
+.role-general [role='alert'] {
+  padding: 0 14px 10px;
+}
+@media (max-width: 1080px) {
+  .role-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .role-general {
+    grid-row: 1;
+  }
+}
+@media (max-width: 620px) {
+  .role-group {
+    grid-template-columns: 1fr auto;
+  }
+  .role-group div {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .role-stats div {
+    padding: 8px;
+  }
+  .role-stats {
+    gap: 5px;
+  }
+  .role-form .team-tools label {
+    flex-basis: 100%;
+  }
+}

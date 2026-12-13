@@ -1,4 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+enum StaffRole {
+  OWNER
+  MANAGER
+  CASHIER
+}
+
+model User {
+  phone        String?
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String         @unique
+  name         String
+  passwordHash String         @map("password_hash")
+  enabled      Boolean        @default(true)
+  roles        UserRole[]
+  sessions     RefreshToken[]
+
+  @@map("hq_users")
+}
+
+model Owner {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String         @unique
+  name         String
+  passwordHash String         @map("password_hash")
+  enabled      Boolean        @default(true)
+  outlets      OwnerOutlet[]
+  sessions     RefreshToken[]
+
+  @@map("owners")
+}
+
+model OutletGroup {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name    String
+  outlets Outlet[]
+
+  @@map("outlet_groups")
+}
+
+model Outlet {
+  id      String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name    String
+  enabled Boolean       @default(true)
+  groupId String?       @map("group_id") @db.Uuid
+  group   OutletGroup?  @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  owners  OwnerOutlet[]
+  staff   StaffMember[]
+  counter Counter?
+  logs    AuditLog[]
+
+  @@map("outlets")
+}
+
+model OwnerOutlet {
+  outletId  String        @map("outlet_id") @db.Uuid
+  ownerId   String        @map("owner_id") @db.Uuid
+  outlet    Outlet        @relation(fields: [outletId], references: [id], onDelete: Restrict)
+  owner     Owner         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  devices   Device[]
+  operators StaffMember[]
+
+  @@id([outletId, ownerId])
+  @@index([ownerId])
+  @@map("owner_outlets")
+}
+
+model Role {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String           @unique
+  description  String?
+  users        UserRole[]
+  capabilities RoleCapability[]
+
+  @@map("roles")
+}
+
+model Capability {
+  code  String           @id
+  roles RoleCapability[]
+
+  @@map("capabilities")
+}
+
+model UserRole {
+  userId String @map("user_id") @db.Uuid
+  roleId String @map("role_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model RoleCapability {
+  roleId         String     @map("role_id") @db.Uuid
+  capabilityCode String     @map("capability_code")
+  role           Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  capability     Capability @relation(fields: [capabilityCode], references: [code], onDelete: Restrict)
+
+  @@id([roleId, capabilityCode])
+  @@map("role_capabilities")
+}
+
+model StaffMember {
+  id        String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  outletId  String               @map("outlet_id") @db.Uuid
+  ownerId   String?              @map("owner_id") @db.Uuid
+  outlet    Outlet               @relation(fields: [outletId], references: [id], onDelete: Restrict)
+  ownerLink OwnerOutlet?         @relation(fields: [outletId, ownerId], references: [outletId, ownerId], onDelete: Restrict, onUpdate: Restrict)
+  name      String
+  role      StaffRole
+  enabled   Boolean              @default(true)
+  pinHash   String               @map("pin_hash")
+  pinLookup String               @map("pin_lookup")
+  overrides Json?
+  sessions  PosOperatorSession[]
+
+  @@unique([outletId, id])
+  @@unique([outletId, pinLookup])
+  @@unique([outletId, ownerId])
+  @@map("staff_members")
+}
+
+// One counter per outlet. The outlet key also identifies its counter.
+model Counter {
+  outletId String   @id @map("outlet_id") @db.Uuid
+  outlet   Outlet   @relation(fields: [outletId], references: [id], onDelete: Restrict)
+  devices  Device[]
+
+  @@map("counters")
+}
+
+model Device {
+  id             String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  outletId       String               @map("outlet_id") @db.Uuid
+  boundBy        String               @map("bound_by") @db.Uuid
+  counter        Counter              @relation(fields: [outletId], references: [outletId], onDelete: Restrict)
+  binder         OwnerOutlet          @relation(fields: [outletId, boundBy], references: [outletId, ownerId], onDelete: Restrict, onUpdate: Restrict)
+  credentialHash String               @map("credential_hash")
+  boundAt        DateTime             @default(now()) @map("bound_at") @db.Timestamptz(3)
+  revokedAt      DateTime?            @map("revoked_at") @db.Timestamptz(3)
+  sessions       PosOperatorSession[]
+
+  @@unique([outletId, id])
+  @@map("devices")
+}
+
+model PosOperatorSession {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  outletId  String      @map("outlet_id") @db.Uuid
+  staffId   String      @map("staff_id") @db.Uuid
+  deviceId  String      @map("device_id") @db.Uuid
+  operator  StaffMember @relation(fields: [outletId, staffId], references: [outletId, id], onDelete: Restrict, onUpdate: Restrict)
+  device    Device      @relation(fields: [outletId, deviceId], references: [outletId, id], onDelete: Restrict, onUpdate: Restrict)
+  startedAt DateTime    @default(now()) @map("started_at") @db.Timestamptz(3)
+  endedAt   DateTime?   @map("ended_at") @db.Timestamptz(3)
+
+  @@index([outletId, startedAt])
+  @@map("pos_operator_sessions")
+}
+
+model RefreshToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String?   @map("user_id") @db.Uuid
+  ownerId   String?   @map("owner_id") @db.Uuid
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  owner     Owner?    @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  outletId  String?  @map("outlet_id") @db.Uuid
+  outlet    Outlet?  @relation(fields: [outletId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  actorType String   @map("actor_type")
+  actorId   String   @map("actor_id")
+  action    String
+  entity    String
+  entityId  String   @map("entity_id")
+  before    Json?
+  after     Json?
+  ip        String?  @db.Inet
+  deviceId  String?  @map("device_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([outletId, createdAt])
+  @@map("audit_logs")
 }

@@ -17,3 +17,11 @@
 **Platform:** ApprovalRequest, AuditLog, Notification, Setting.
 
 Key constraints to model with unique indexes: PIN per outlet (via lookup hash), invoice number per series, Sale.clientUuid, BillBlock ranges non-overlapping per outlet series.
+
+## Phase 1 foundation
+
+HQ roles have a unique name and an optional description. Role history uses the existing Role audit snapshots.
+
+HQ users have an optional phone number. The directory derives the last login from the latest successful User login audit event. Initials represent each user in the photo column.
+
+The first eight migrations implement the identity and authorization tables above, outlet groups, outlets, counters, devices, operator sessions and audit logs. The outlet key identifies its single counter. PostgreSQL partial unique indexes allow one current device binding and one open operator login per outlet while retaining history. An operator login is separate from the later cash-drawer session. Composite foreign keys keep staff, owner bindings and devices within the same outlet. Audit history rejects updates, deletes and truncation.

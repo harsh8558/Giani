@@ -11,13 +11,25 @@ Full week-by-week plan and ready prompts: `docs/PROMPT-PLAYBOOK.md`. Session mem
 
 ## Running Phase 0 locally
 
-Run commands from the Git repository root, where `.github`, `apps`, and `pnpm-workspace.yaml` live together. Use Node 22.18 or later in the 22.x line, pnpm 10.32.1, and Docker Compose.
+Run commands from the Git repository root, where `.github`, `apps`, and `pnpm-workspace.yaml` live together. Use Node 22.18 or later in the 22.x line and pnpm 10.32.1. Docker Compose is optional.
 
 1. Run `pnpm install --frozen-lockfile`.
 2. Copy the root `.env.example` to `.env` beside `pnpm-workspace.yaml`. This one file supplies settings for development, builds, migrations, and seeding. Shell and CI variables take precedence. Only `NEXT_PUBLIC_API_URL` is intended for browser code.
-3. Run `pnpm dev` to start PostgreSQL and Redis on localhost. Turbo also starts any workspace with a dev script. The first application servers arrive in later phases.
-4. Run `pnpm db:migrate:deploy` against the local database and `pnpm db:seed`. Phase 0 has no business tables or seed records. Use `pnpm db:migrate:dev --name <change>` when developing the first schema migration.
+3. Choose your PostgreSQL connection in the root `.env`. For a new installation, generate a private `AUTH_SIGNING_KEY` once with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"` and save the result in the ignored root `.env`. Run `pnpm dev` to start the API on localhost port 3001.
+   - **Local PostgreSQL:** Set `DATABASE_URL` to your running server and database. To switch between existing databases on that server, change the name after the final slash and restart the dev process. Redis is only needed for background jobs.
+   - **Docker:** Keep the example's active URLs and run `pnpm infra:up` before `pnpm dev`. This starts PostgreSQL and Redis and waits for both to be healthy. The default host ports 5432 and 6379 must be free.
+4. Run `pnpm db:migrate:deploy` against the local database. For the first HQ account, temporarily set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the ignored root `.env` or your shell. Quote passwords containing spaces or `#`. Run `pnpm db:seed` and clear both values after setup. The seed skips databases with an existing HQ account and works without Redis. Both fields can stay empty when setup is unnecessary.
 5. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`. To stop the services and keep the database volume, run `docker compose -f infra/docker-compose.yml down`.
+
+## Signing in locally
+
+With `pnpm dev` running, open [HQ Admin](http://127.0.0.1:3000/admin) or [Franchise](http://127.0.0.1:3000/franchise). Use the HQ credentials chosen during setup or an existing owner account. In HQ, search the menu or choose a link under its section heading. Open the account menu in the header to sign out. Module links become available as their screens are added.
+
+Open [Users & Roles](http://127.0.0.1:3000/admin/users) from Administration. Use Manage Roles to define permissions before assigning roles to a new HQ user. Inactive users cannot sign in.
+
+### Reset a disposable local database
+
+From the project root, run `pnpm db:reset`. Check the database and schema before confirming. This erases all data in the target schema and reapplies migrations. To recreate Main Admin, configure the two admin values in step 4 and run `pnpm db:seed` separately.
 
 ## Starter prompts
 **Phase 0:** "Read AGENTS.md and docs/ROADMAP.md. Do Phase 0. Show me the plan first, then implement. Do not start Phase 1."

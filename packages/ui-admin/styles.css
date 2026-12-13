@@ -1,0 +1,154 @@
+@import '../../docs/tokens/admin-tokens.css';
+@import '@fontsource-variable/inter/index.css';
+@import './hq.css';
+@import './users.css';
+@import './roles.css';
+@import './skeleton.css';
+@import './directory-tools.css';
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--grey-100);
+  color: var(--grey-900);
+  font:
+    14px/1.5 'Inter Variable',
+    var(--font);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+.portal {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 18px 8vh;
+}
+.giani-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: light-dark(var(--giani-navy), white);
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+.giani-brand img {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+.giani-brand b {
+  font-weight: 600;
+  color: light-dark(#096c98, var(--giani-sky));
+}
+.identity {
+  margin-bottom: 22px;
+  font-size: 28px;
+}
+.identity .giani-brand {
+  gap: 12px;
+}
+.identity img {
+  width: 84px;
+  height: 84px;
+}
+.access-card {
+  width: min(100%, 428px);
+  padding: clamp(22px, 5vw, 36px);
+  background: white;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.access-card h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  margin: 0;
+}
+.login-title {
+  text-align: center;
+}
+.access-card svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.access-card label {
+  display: block;
+  font-weight: 550;
+  margin: 20px 0 7px;
+}
+.control {
+  display: flex;
+  align-items: center;
+  padding-left: 13px;
+  color: var(--grey-500);
+  border: 1px solid var(--grey-300);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.control:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.control input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 10px;
+  border: 0;
+  outline: 0;
+  color: var(--grey-900);
+  background: transparent;
+}
+.control input[type='password']::-ms-reveal {
+  display: none;
+}
+.control button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  min-height: 46px;
+  border-radius: var(--radius);
+  margin-top: 26px;
+}
+.primary:hover {
+  background: var(--accent-dark);
+}
+.primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.access-card small {
+  display: block;
+  color: var(--red-dark);
+  font-size: 13px;
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .control input {
+    font-size: 16px;
+  }
+}

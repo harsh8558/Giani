@@ -22,6 +22,8 @@ Single database, `outletId` on every outlet-owned table.
 
 ## Authentication
 - Password login (HQ, owners): short-lived access token + refresh token, argon2 password hashes.
+- The portal uses same-origin HTTP-only cookies. POST to `/api/auth/login` with JSON fields `panel` (`admin` or `franchise`), `email`, and `password`. Send `X-Gianis-Request: 1` on login, refresh and logout. Access expires after 15 minutes. POST `/api/auth/refresh` rotates both cookies and renews the seven-day refresh period. POST `/api/auth/logout` revokes the current session.
+- GET `/api/auth/me` returns the active account and its permissions. GET `/api/auth/outlets/:outletId` returns an enabled outlet for a linked owner or HQ with `outlet.view`. Session checks reload account status and permissions from PostgreSQL.
 - Device binding: owner password login at /pos creates a `Device` record and a device credential stored on the device.
 - PIN login: valid only from a bound device. 6-digit PINs have a small keyspace, so hashing alone is not protection. The real controls are device binding, per-device rate limiting, lockout, and audit logging.
 - Single active device per counter: binding a new device revokes the old one.

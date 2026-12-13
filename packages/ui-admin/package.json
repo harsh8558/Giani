@@ -1,0 +1,25 @@
+{
+  "name": "@gianis/ui-admin",
+  "private": true,
+  "exports": {
+    "./history": "./history.tsx",
+    "./directory-tools": "./directory-tools.tsx",
+    "./skeleton": "./skeleton.tsx",
+    "./login": "./login.tsx",
+    "./hq": "./hq.tsx",
+    "./roles": "./roles.tsx",
+    "./users": "./users.tsx",
+    "./styles.css": "./styles.css"
+  },
+  "dependencies": {
+    "@gianis/api-client": "workspace:*",
+    "@gianis/validators": "workspace:*",
+    "@fontsource-variable/inter": "^5.2.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-hook-form": "^7.60.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0"
+  }
+}

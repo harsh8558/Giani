@@ -13,12 +13,13 @@
 | D8 | Money in integer paise | Avoid float errors |
 | D9 | Wireframe is a feature reference; navigation follows `NAVIGATION.md` | Owner instruction |
 | D10 | Keep one `.env.example` at the workspace root | Developers configure shared values once for the apps and database tools |
+| D11 | Each outlet has one POS counter and at most one active POS operator session across all devices. Multiple cashiers can be registered. A cashier, manager or owner can operate the counter. | Confirmed on 2026-12-13. Outlet staff share the counter across shifts. |
 
 ## Open decisions (agents must ask before assuming)
 | # | Question | Affects |
 |---|---|---|
 | O1 | Is manufacturing/procurement in phase 1? Current plan: no. | Scope, schema |
-| O2 | Can one outlet have several simultaneous counters/devices? | Device model, bill blocks |
+| O2 | Resolved by D11 on 2026-12-13. | POS sessions and device model |
 | O3 | Does HQ->franchise invoicing need GST e-invoicing? (ask accountant) | Invoice module |
 | O4 | Are gaps in bill-number blocks acceptable for GST? (ask accountant) | POS numbering |
 | O5 | Credit-limit outlets: may they skip payment-verification states? | Order state machine |

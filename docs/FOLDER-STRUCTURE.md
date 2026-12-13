@@ -56,7 +56,7 @@ icecream-erp/
 │       │   │   ├── customers/  loyalty/
 │       │   │   ├── approvals/  reports/  audit-log/  notifications/  settings/
 │       │   └── jobs/                     # BullMQ: expiry-alerts, low-stock, nightly-reports
-│       └── test/
+│       └── test/                         # API tests, e.g. login.test.ts and permissions.test.ts
 │
 ├── packages/
 │   ├── ui-admin/                         # design system for web ONLY (never used by pos)

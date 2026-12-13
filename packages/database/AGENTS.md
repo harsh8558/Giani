@@ -1,6 +1,6 @@
 # packages/database (Prisma)
 
-- `schema.prisma` is the single source of truth. Migrations live in `prisma/migrations` and are append-only.
+- `schema.prisma` is the single source of truth. During local development, fold field changes into the table's unmerged create migration. Once merged or shared, migrations are append-only.
 - Dev: `prisma migrate dev --name <verb_noun>`. CI/prod: `prisma migrate deploy`.
 - Follow expand-contract for any breaking change (see `docs/MIGRATIONS-GUIDE.md`).
 - Every outlet-owned model has `outletId` and an index starting with it.

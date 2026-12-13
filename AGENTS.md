@@ -64,7 +64,7 @@ Specialist subagents are in `.claude/agents/`.
 
 ## Definition of done
 - Behaviour matches `docs/PRD.md` and `docs/DOMAIN-RULES.md`
-- Migration (if any) is a new file and works on a copy of production-like data
+- During local development, put field changes in the original unmerged, local-only create migration. Use a new migration once merged or shared. Test against a disposable database.
 - Capability guard and outlet scoping are present on every new endpoint
 - Tests added; lint, typecheck, tests pass
 - Docs and roadmap updated
@@ -72,7 +72,7 @@ Specialist subagents are in `.claude/agents/`.
 ## Ask the human before
 - Changing any rule in `docs/DOMAIN-RULES.md` or an accepted item in `docs/DECISIONS.md`
 - Anything listed under **Open decisions** in `docs/DECISIONS.md`
-- Deleting data, editing an existing migration, or touching production config
+- Deleting data, resetting a local database, or touching production config
 - Adding a new dependency that overlaps an existing one
 
 ## Never

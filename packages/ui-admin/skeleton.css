@@ -1,0 +1,83 @@
+/* Use the final controls as sizing boxes. No separate page layout. */
+.hq
+  .team[data-placeholder]
+  :is(
+    .team-bar span,
+    .role-stats span,
+    .role-stats strong,
+    .team-tabs button,
+    .team-actions button,
+    .team-tools > label,
+    .team-tools button,
+    .team-tools select,
+    .role-group button,
+    .role-general input,
+    .role-general textarea,
+    .role-general footer button,
+    .role-general footer span
+  ),
+.hq .team .skeleton-row i {
+  color: transparent;
+  border-color: transparent;
+  background: linear-gradient(
+      105deg,
+      var(--line) 34%,
+      color-mix(in srgb, var(--surface) 84%, var(--line)) 50%,
+      var(--line) 66%
+    )
+    100% 0/260% 100%;
+  animation: hq-shimmer 1.35s ease-in-out 160ms infinite;
+}
+.team[data-placeholder] .team-bar span,
+.team[data-placeholder] .role-stats :is(span, strong) {
+  box-decoration-break: clone;
+  border-radius: 4px;
+}
+.team[data-placeholder] .role-stats strong {
+  width: 2em;
+}
+.team[data-placeholder] .team-tools label > * {
+  visibility: hidden;
+}
+.team[data-placeholder] .role-group span {
+  visibility: hidden;
+}
+.team[data-placeholder] .role-general textarea {
+  resize: none;
+}
+.skeleton-row i:not(.team-avatar) {
+  display: block;
+  height: 12px;
+  width: 74%;
+  border-radius: 5px;
+}
+.skeleton-row:nth-child(even) i[data-column='Name'] {
+  width: 56%;
+}
+.skeleton-row i[data-column='Email'] {
+  width: 86%;
+}
+.skeleton-row i[data-column='Roles'] {
+  width: 60%;
+  height: 19px;
+  border-radius: 10px;
+}
+.skeleton-row i:is([data-column='Users'], [data-column='Capabilities']) {
+  width: 24px;
+  margin-left: auto;
+}
+.skeleton-row i.skeleton-action {
+  width: 46px;
+  margin-inline: 8px;
+}
+@keyframes hq-shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hq .team[data-placeholder] *,
+  .hq .team .skeleton-row i {
+    animation: none !important;
+  }
+}
